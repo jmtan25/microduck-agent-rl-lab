@@ -11,7 +11,7 @@ const {chromium}=require('playwright');
     await page.locator('#tasks button').nth(7).waitFor();
     if(await page.locator('#tasks button').count()!==8)throw Error('Missing tasks');
     await page.locator('#tasks button').nth(5).click();
-    await page.locator('#recompute').click();
+    await page.locator('#start-cpu').click();
     await page.locator('.metric').first().waitFor();
     if(!(await page.locator('.metric').allTextContents()).join(' ').includes('114 / 256'))throw Error('Wrong archived totals');
     const download=page.waitForEvent('download');await page.locator('#download').click();await download;

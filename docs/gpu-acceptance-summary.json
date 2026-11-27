@@ -62,5 +62,58 @@
     "ssh_cpu_test_passed": true,
     "gpu_test_in_fresh_environment": false,
     "same_physical_host": true
-  }
+  },
+  "model_runs": [
+    {
+      "phase": "plan",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "elapsed_seconds": 53.645310916006565,
+      "tool_calls": 8,
+      "credit_balance_unchanged": true,
+      "tools": [
+        "inspect_task",
+        "read_knowledge",
+        "inspect_environment",
+        "list_evidence",
+        "list_experiments",
+        "analyze_evidence",
+        "list_adapters",
+        "draft_experiment"
+      ]
+    },
+    {
+      "phase": "automatic_review",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "elapsed_seconds": 36.83710729202721,
+      "tool_calls": 6,
+      "credit_balance_unchanged": true,
+      "tools": [
+        "inspect_task",
+        "inspect_environment",
+        "read_knowledge",
+        "list_evidence",
+        "analyze_evidence",
+        "read_experiment"
+      ]
+    },
+    {
+      "phase": "evidence_followup",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "elapsed_seconds": 43.63537108397577,
+      "tool_calls": 7,
+      "credit_balance_unchanged": true,
+      "tools": [
+        "inspect_task",
+        "inspect_environment",
+        "read_knowledge",
+        "list_evidence",
+        "list_experiments",
+        "analyze_evidence",
+        "read_experiment"
+      ]
+    }
+  ]
 }

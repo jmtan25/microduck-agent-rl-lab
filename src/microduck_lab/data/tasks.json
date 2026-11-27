@@ -2,7 +2,7 @@
   {
     "id": 1,
     "category": "平衡控制",
-    "title": "篮球训练流程",
+    "title": "篮球上保持平衡",
     "goal": "让小鸭子在篮球上保持平衡；先评测已有策略，再决定如何改善受扰动后的表现。",
     "tags": [
       "PPO",
@@ -13,16 +13,16 @@
     "accept": "冻结评测条件，检查存活与恢复表现",
     "assets": [
       [
-        "训练与评测适配器",
-        "仓库自带"
+        "预训练策略",
+        "检查来源和版本"
       ],
       [
-        "模型与仿真环境",
-        "连接 GPU 时另行准备"
+        "训练与评测入口",
+        "既有受限 Coach 原型"
       ],
       [
-        "已完成实验摘要",
-        "可直接查看"
+        "历史运行记录",
+        "可追查决策与结果"
       ]
     ],
     "note": "核对实际采样量、更新次数与参数生效，再判断训练带来了什么变化。",
@@ -32,7 +32,7 @@
     "issue": "检查跌倒时刻和扰动后的表现",
     "slug": "basketball",
     "kind": "trainable",
-    "summary": "先查看已完成的篮球续训记录；连接自己的 GPU 后，可让 Coach 提出实验卡并读取执行结果。",
+    "summary": "从已有策略开始，按真实表现决定是否需要训练改进。",
     "knowledge": [
       {
         "id": "basketball-contract",
@@ -75,7 +75,14 @@
         "source": "curated_from_task_notebook_and_recorded_reports"
       }
     ],
-    "workspace_assets": [],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "Task1_篮球平衡_学习与实验.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
     "sources": [
       {
         "title": "Datawhale · MicroDuck任务资料",
@@ -96,11 +103,10 @@
     "capabilities": {
       "cpu_inspection": true,
       "archived_case_analysis": true,
-      "live_training": "available_via_basketball_connector",
-      "live_simulation": "requires_external_task_environment",
+      "live_training": "requires_configured_adapter_and_approval",
+      "live_simulation": "requires_configured_adapter_and_approval",
       "unified_multi_task_policy": false
-    },
-    "entry_kind": "training"
+    }
   },
   {
     "id": 2,
@@ -117,15 +123,15 @@
     "assets": [
       [
         "行走策略与交互场景",
-        "接口资料 · 需另行准备"
+        "需检查版本"
       ],
       [
         "参考 Notebook",
-        "接口资料 · 需另行准备"
+        "已定位上游资料"
       ],
       [
         "扰动与回放接口",
-        "接口资料 · 需另行准备"
+        "待统一接入"
       ]
     ],
     "note": "先验证真实施加了什么扰动，再解释结果；已有交互入口不等于已经有专门的抗扰动训练任务。",
@@ -135,7 +141,7 @@
     "issue": "比较施力前后运动与接触",
     "slug": "disturbance",
     "kind": "evaluation",
-    "summary": "查看该任务的资源、接口约定。本仓库尚未提供该任务的训练适配器。",
+    "summary": "对已有行走策略施加受控扰动，记录它如何恢复或失败。",
     "knowledge": [
       {
         "id": "disturbance-contract",
@@ -171,7 +177,14 @@
         "source": "curated_from_task_notebook_and_recorded_reports"
       }
     ],
-    "workspace_assets": [],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "references/official_task2.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
     "sources": [
       {
         "title": "Datawhale · MicroDuck任务资料",
@@ -187,11 +200,10 @@
     "capabilities": {
       "cpu_inspection": true,
       "archived_case_analysis": true,
-      "live_training": "no_bundled_training_adapter",
-      "live_simulation": "requires_external_task_environment",
+      "live_training": "not_a_training_task",
+      "live_simulation": "requires_configured_adapter_and_approval",
       "unified_multi_task_policy": false
-    },
-    "entry_kind": "reference"
+    }
   },
   {
     "id": 3,
@@ -208,15 +220,15 @@
     "assets": [
       [
         "25 cm / 200 cm 任务材料",
-        "接口资料 · 需另行准备"
+        "模型分别匹配"
       ],
       [
         "BAM 执行器配置",
-        "接口资料 · 需另行准备"
+        "任务专用"
       ],
       [
         "推理与续训记录",
-        "接口资料 · 需另行准备"
+        "已有保存输出"
       ]
     ],
     "note": "几何、质量和策略应成套核对，不能只换高跷高度就默认旧策略仍适用。",
@@ -226,7 +238,7 @@
     "issue": "定位支撑、姿态或执行器问题",
     "slug": "stilts",
     "kind": "trainable",
-    "summary": "查看该任务的资源、接口约定与历史仿真视频。本仓库尚未提供该任务的训练适配器。",
+    "summary": "检查高跷形态和策略匹配，再规划基线验证与难度递进。",
     "knowledge": [
       {
         "id": "stilts-contract",
@@ -262,7 +274,14 @@
         "source": "curated_from_task_notebook_and_recorded_reports"
       }
     ],
-    "workspace_assets": [],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task3_20261019/topic/03-Notebook/03_高跷行走_课程与ONNX_BPU.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
     "sources": [
       {
         "title": "Datawhale · MicroDuck任务资料",
@@ -278,11 +297,10 @@
     "capabilities": {
       "cpu_inspection": true,
       "archived_case_analysis": true,
-      "live_training": "no_bundled_training_adapter",
-      "live_simulation": "requires_external_task_environment",
+      "live_training": "requires_configured_adapter_and_approval",
+      "live_simulation": "requires_configured_adapter_and_approval",
       "unified_multi_task_policy": false
-    },
-    "entry_kind": "reference"
+    }
   },
   {
     "id": 4,
@@ -299,15 +317,15 @@
     "assets": [
       [
         "摆动与旋转场景",
-        "接口资料 · 需另行准备"
+        "已定位"
       ],
       [
         "任务策略与奖励配置",
-        "接口资料 · 需另行准备"
+        "可供检查"
       ],
       [
         "候选与基线记录",
-        "接口资料 · 需另行准备"
+        "独立保留"
       ]
     ],
     "note": "训练生成的是候选，不自动替换原模型；行为变化需要经过固定评测。",
@@ -317,7 +335,7 @@
     "issue": "分析节奏、姿态与奖励反馈",
     "slug": "swing",
     "kind": "trainable",
-    "summary": "查看该任务的资源、接口约定与历史仿真视频。本仓库尚未提供该任务的训练适配器。",
+    "summary": "以动作节奏和任务结果为依据，推进奖励或训练配置改进。",
     "knowledge": [
       {
         "id": "swing-contract",
@@ -353,7 +371,14 @@
         "source": "curated_from_task_notebook_and_recorded_reports"
       }
     ],
-    "workspace_assets": [],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task4_20261020/topic/03-Notebook/04_摆动旋转_ONNX_BPU_MuJoCo.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
     "sources": [
       {
         "title": "Datawhale · MicroDuck任务资料",
@@ -369,11 +394,10 @@
     "capabilities": {
       "cpu_inspection": true,
       "archived_case_analysis": true,
-      "live_training": "no_bundled_training_adapter",
-      "live_simulation": "requires_external_task_environment",
+      "live_training": "requires_configured_adapter_and_approval",
+      "live_simulation": "requires_configured_adapter_and_approval",
       "unified_multi_task_policy": false
-    },
-    "entry_kind": "reference"
+    }
   },
   {
     "id": 5,
@@ -390,15 +414,15 @@
     "assets": [
       [
         "球平衡策略",
-        "接口资料 · 需另行准备"
+        "已有训练模型"
       ],
       [
         "MotrixLab 运行入口",
-        "接口资料 · 需另行准备"
+        "需匹配版本"
       ],
       [
         "导出与校验记录",
-        "接口资料 · 需另行准备"
+        "已有实测材料"
       ]
     ],
     "note": "动作的单位、限幅和归一化需要匹配该任务，不能照搬其它策略的后处理。",
@@ -408,7 +432,7 @@
     "issue": "分析动作后处理和失稳原因",
     "slug": "fastsac-balance",
     "kind": "trainable",
-    "summary": "查看该任务的资源、接口约定与历史仿真视频。本仓库尚未提供该任务的训练适配器。",
+    "summary": "接入 FastSAC 任务链，检查恢复、归一化、动作单位和导出结果。",
     "knowledge": [
       {
         "id": "fastsac-balance-contract",
@@ -444,7 +468,14 @@
         "source": "curated_from_task_notebook_and_recorded_reports"
       }
     ],
-    "workspace_assets": [],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task5_20261022/topic/03-Notebook/05_球平衡_FastSAC_ONNX_BPU.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
     "sources": [
       {
         "title": "Datawhale · MicroDuck任务资料",
@@ -460,16 +491,15 @@
     "capabilities": {
       "cpu_inspection": true,
       "archived_case_analysis": true,
-      "live_training": "no_bundled_training_adapter",
-      "live_simulation": "requires_external_task_environment",
+      "live_training": "requires_configured_adapter_and_approval",
+      "live_simulation": "requires_configured_adapter_and_approval",
       "unified_multi_task_policy": false
-    },
-    "entry_kind": "reference"
+    }
   },
   {
     "id": 6,
     "category": "技能衔接",
-    "title": "爬梯评测复算",
+    "title": "爬梯上桌并站稳",
     "goal": "让小鸭子爬梯上桌并连续站稳10秒；先分析已有失败，再给出可验证的改进方案。",
     "tags": [
       "双策略",
@@ -480,16 +510,16 @@
     "accept": "完整回合计数，交接后连续站稳10秒",
     "assets": [
       [
-        "主评测数据",
-        "12 批 · 随仓库提供"
+        "爬梯与起身策略",
+        "模型对"
       ],
       [
-        "同条件重复",
-        "3 批 · 单独统计"
+        "轨迹与逐回合标签",
+        "960 回合案例"
       ],
       [
-        "策略权重与完整轨迹",
-        "不随仓库提供"
+        "原模型与候选结果",
+        "同口径比较"
       ]
     ],
     "note": "已有对照中，等双脚完全上桌再交接会卡住流程。切换条件与最终成功条件要分别检查。",
@@ -499,7 +529,7 @@
     "issue": "区分未交接与接手后失败",
     "slug": "ladder-handoff",
     "kind": "trainable",
-    "summary": "复算 96 轮冻结模型的三组历史评测，比较成功率、分种子差异和同条件重复波动。",
+    "summary": "让 Coach 根据交接证据决定检查规则、调整训练还是停止尝试。",
     "knowledge": [
       {
         "id": "ladder-handoff-contract",
@@ -549,7 +579,14 @@
         "source": "curated_from_task_notebook_and_recorded_reports"
       }
     ],
-    "workspace_assets": [],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task6_20261026/topic/03-Notebook/06_梯面攀爬_接触与部署模板.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
     "sources": [
       {
         "title": "Datawhale · MicroDuck任务资料",
@@ -565,11 +602,10 @@
     "capabilities": {
       "cpu_inspection": true,
       "archived_case_analysis": true,
-      "live_training": "no_bundled_training_adapter",
-      "live_simulation": "requires_external_task_environment",
+      "live_training": "requires_configured_adapter_and_approval",
+      "live_simulation": "requires_configured_adapter_and_approval",
       "unified_multi_task_policy": false
-    },
-    "entry_kind": "case"
+    }
   },
   {
     "id": 7,
@@ -586,15 +622,15 @@
     "assets": [
       [
         "模型与输入变换",
-        "接口资料 · 需另行准备"
+        "按版本绑定"
       ],
       [
         "部署与切换接口",
-        "接口资料 · 需另行准备"
+        "已有实现"
       ],
       [
         "浮点 / BPU 对照",
-        "接口资料 · 需另行准备"
+        "历史实测材料"
       ]
     ],
     "note": "板端计算动作，工作站运行物理仿真；模型转换和接口修复通常应先于再次训练。",
@@ -604,7 +640,7 @@
     "issue": "检查量化、输入变换与模型切换",
     "slug": "rdk-deployment",
     "kind": "deployment",
-    "summary": "查看该任务的资源、接口约定。本仓库尚未提供该任务的训练适配器。",
+    "summary": "让 Agent 推进模型检查、转换与部署验证，按实际硬件反馈处理问题。",
     "knowledge": [
       {
         "id": "rdk-deployment-contract",
@@ -640,7 +676,14 @@
         "source": "curated_from_task_notebook_and_recorded_reports"
       }
     ],
-    "workspace_assets": [],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task7_20261029/topic/03-Notebook/07_RDK网页与多策略_BPU验收.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
     "sources": [
       {
         "title": "Datawhale · MicroDuck任务资料",
@@ -656,11 +699,10 @@
     "capabilities": {
       "cpu_inspection": true,
       "archived_case_analysis": true,
-      "live_training": "no_bundled_training_adapter",
-      "live_simulation": "requires_external_task_environment",
+      "live_training": "not_a_training_task",
+      "live_simulation": "requires_configured_adapter_and_approval",
       "unified_multi_task_policy": false
-    },
-    "entry_kind": "reference"
+    }
   },
   {
     "id": 8,
@@ -677,15 +719,15 @@
     "assets": [
       [
         "预训练导航模型",
-        "接口资料 · 需另行准备"
+        "非从零训练"
       ],
       [
         "住宅 / 客厅 / 走廊",
-        "接口资料 · 需另行准备"
+        "已有场景记录"
       ],
       [
         "预测与停止信息",
-        "接口资料 · 需另行准备"
+        "已有保存输出"
       ]
     ],
     "note": "导航模型给出的停止信号与实际到达目标，需要分别验证；先评估现有模型的可用范围。",
@@ -695,7 +737,7 @@
     "issue": "比较预测轨迹与实际到达情况",
     "slug": "language-navigation",
     "kind": "inference",
-    "summary": "查看该任务的资源、接口约定与历史仿真视频。本仓库尚未提供该任务的训练适配器。",
+    "summary": "接入已有导航与行走模型，让 Agent 管理任务配置、运行与失败检查。",
     "knowledge": [
       {
         "id": "language-navigation-contract",
@@ -738,7 +780,14 @@
         "source": "curated_from_task_notebook_and_recorded_reports"
       }
     ],
-    "workspace_assets": [],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task8_20261031/topic/03-Notebook/08_LightNav0_视觉语言导航_GPU_多场景.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
     "sources": [
       {
         "title": "Datawhale · MicroDuck任务资料",
@@ -759,10 +808,9 @@
     "capabilities": {
       "cpu_inspection": true,
       "archived_case_analysis": true,
-      "live_training": "no_bundled_training_adapter",
-      "live_simulation": "requires_external_task_environment",
+      "live_training": "not_a_training_task",
+      "live_simulation": "requires_configured_adapter_and_approval",
       "unified_multi_task_policy": false
-    },
-    "entry_kind": "reference"
+    }
   }
 ]

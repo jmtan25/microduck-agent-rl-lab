@@ -11,7 +11,7 @@ python3 scripts/configure_cpu_fixture.py --data-dir /tmp/microduck-fixture
 PYTHONPATH=src python3 -m microduck_lab.cli serve --data-dir /tmp/microduck-fixture --port 8769
 ```
 
-在篮球页要求 Coach“检查执行器，并为cpu-transport-check起草一张连通测试卡，参数为空，最长30秒；这不是机器人评测”。审阅并确认后，测试程序会写出 `kind=transport_fixture` 的结果。它仅验证执行链路，不报告成功率、不调用GPU。
+在任务6中要求Coach“检查执行器，并为cpu-transport-check起草一张连通测试卡，参数为空，最长30秒；这不是机器人评测”。审阅并确认后，测试程序会写出 `kind=transport_fixture` 的结果。它仅验证执行链路，不报告成功率、不调用GPU。
 
 ## 注册自己的任务脚本
 
@@ -51,7 +51,7 @@ stdout/stderr保留在作业目录。退出码0只表示程序完成，不能自
 
 ## SSH
 
-篮球无需编写评测包装器：使用仓库内的 `microduck_lab.remote.basketball_job`，由 `connect` 命令上传并登记。远端路径示例见 `examples/basketball.remote.example.json`，完整步骤见 [GPU 接入](GPU_SETUP.md)。以下约定用于另行开发其它任务的 SSH 执行器。
+参考 `examples/adapter.ssh.example.json`。该文件里的路径和包装器是待配置项，不会自动上传任务环境或权重。
 
 - `host` 推荐使用自己的SSH配置别名和密钥；密码不写入配置。
 - `python` 为远端环境中的绝对Python路径，`remote_root`为新建作业目录所在的绝对路径。

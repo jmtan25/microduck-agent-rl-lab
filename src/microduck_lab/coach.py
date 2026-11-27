@@ -45,12 +45,8 @@ class RunManager:
 
     def start(self, task_id, mode, provider, goal, parent_id=None):
         catalog.task(task_id)
-        if mode not in ("inspect", "diagnose", "coach", "recompute"):
+        if mode not in ("inspect", "diagnose", "coach"):
             raise ValueError("Invalid task mode")
-        if mode == "recompute" and (provider != "cpu" or task_id != 6):
-            raise ValueError(
-                "Recomputation is restricted to the fixed CPU handoff case"
-            )
         if provider not in ("cpu", "codex"):
             raise ValueError("Invalid provider")
         if not isinstance(goal, str) or not 1 <= len(goal.strip()) <= 4000:
@@ -74,14 +70,6 @@ class RunManager:
             target=self._work, args=(run, cancel, context), daemon=True
         ).start()
         return run
-
-    def recompute_handoff(self):
-        return self.start(
-            6,
-            "recompute",
-            "cpu",
-            "复算内置爬梯评测案例 handoff96；固定数据计算，不解释自然语言目标。",
-        )
 
     def cancel(self, ident):
         run = self.store.run(ident)
@@ -128,17 +116,11 @@ class RunManager:
 
     def check_provider(self):
         with AppServer(self.config.codex_binary) as app:
-            status = {
+            return {
                 k: v
                 for k, v in app.subscription_status().items()
                 if not k.startswith("_")
             }
-            status.update(
-                check_scope="subscription_quota_only",
-                model_verified=False,
-                required_model=self.config.model,
-            )
-            return status
 
     def _work(self, run, cancel, context):
         ident = run["id"]
@@ -188,25 +170,6 @@ class RunManager:
                 raise ValueError("Cancelled")
             return self.tools.call(name, args, run["id"])
 
-        if run["mode"] == "recompute":
-            result = call("analyze_evidence", {"case_id": "handoff96"})
-            return dict(
-                summary="已复算爬梯评测案例",
-                findings=[result["conclusion"]],
-                uncertainties=[
-                    "固定内置数据的统计复算，不是新仿真或新训练。",
-                    "主评测与同条件重复批次分别统计；四个评测种子不能代替训练种子。",
-                ],
-                next_action="可下载JSON核对各批成功数、分母和计算结果，也可查看篮球训练记录。",
-                decision="report",
-                analyses=[result],
-                input_contract={
-                    "case_id": "handoff96",
-                    "natural_language_input": False,
-                    "model_calls": 0,
-                    "gpu_jobs": 0,
-                },
-            )
         t = call("inspect_task", {"task_id": run["task"]})
         env = call("inspect_environment", {"task_id": run["task"]})
         call("read_knowledge", {"task_id": run["task"]})
@@ -241,10 +204,6 @@ class RunManager:
                 else "新实验还需管理员配置可信执行器。"
             ),
             decision="report",
-            input_contract={
-                "natural_language_input": False,
-                "description": "Fixed resource inspection; the supplied goal is a record label, not interpreted by CPU tools.",
-            },
             environment=env,
             analyses=results,
         )

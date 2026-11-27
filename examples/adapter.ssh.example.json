@@ -1,0 +1,25 @@
+{
+  "id": "ladder-frozen-evaluation",
+  "task_id": 6,
+  "title": "爬梯上桌：冻结模型新种子评测",
+  "transport": "ssh",
+  "host": "microduck-server",
+  "python": "/opt/microduck/.venv/bin/python",
+  "remote_root": "/srv/microduck-lab/jobs",
+  "cwd": "/srv/microduck-project",
+  "argv": ["/opt/microduck/.venv/bin/python", "/srv/microduck-project/lab_eval_adapter.py", "--model", "{model}", "--seed", "{seed}", "--episodes", "{episodes}"],
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "model": {"type": "string", "enum": ["parent96", "control96", "expanded96"]},
+      "seed": {"type": "integer", "minimum": 100000, "maximum": 999999},
+      "episodes": {"type": "integer", "minimum": 64, "maximum": 512}
+    },
+    "required": ["model", "seed", "episodes"],
+    "additionalProperties": false
+  },
+  "max_seconds": 3600,
+  "gpus": 1,
+  "env": {"CUDA_VISIBLE_DEVICES": "0", "MUJOCO_GL": "egl"},
+  "result_contract": "Adapter must write result.json into MICRODUCK_JOB_DIR: source/checkpoint hashes, seed, successes, episodes, switches, metric_definition, elapsed_seconds. This file is a configuration template, not an installed evaluator."
+}

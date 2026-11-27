@@ -1,5 +1,4 @@
 import json, math, sys, tempfile, threading, time, unittest, urllib.request, urllib.error
-from unittest.mock import patch
 from pathlib import Path
 from microduck_lab import catalog
 from microduck_lab.config import Config
@@ -130,16 +129,6 @@ class RuntimeTests(Base):
             self.assertEqual(final["report"]["run_scope"], "cpu_analysis")
             self.assertFalse(final["report"]["new_training_in_this_run"])
             self.assertTrue(self.s.events(r["id"]))
-
-    def test_provider_check_does_not_claim_model_access(self):
-        with patch("microduck_lab.coach.AppServer") as app:
-            app.return_value.__enter__.return_value.subscription_status.return_value = {
-                "ready": True
-            }
-            result = self.m.check_provider()
-        self.assertTrue(result["ready"])
-        self.assertFalse(result["model_verified"])
-        self.assertEqual(result["check_scope"], "subscription_quota_only")
 
     def test_task_scoping_and_no_approval_tool(self):
         r = self.s.create_run(6, "coach", "cpu", "check")
@@ -321,37 +310,6 @@ class HTTPTests(Base):
             d["run"]["report"]["analyses"][0]["totals"]["P"]["successes"], 114
         )
         self.assertGreater(len(d["events"]), 6)
-
-    def test_fixed_recompute_has_no_goal_model_or_job(self):
-        with patch(
-            "microduck_lab.coach.AppServer", side_effect=AssertionError("model called")
-        ):
-            status, body, _ = self.request("/api/cases/handoff96/recompute", {})
-            self.assertEqual(status, 201)
-            ident = json.loads(body)["id"]
-            wait_for(lambda: self.http.app.store.run(ident)["status"] == "completed")
-            _, body, _ = self.request("/api/runs/" + ident + "/report")
-            report = json.loads(body)["run"]["report"]
-            self.assertFalse(report["input_contract"]["natural_language_input"])
-            self.assertEqual(report["analyses"][0], catalog.analyze("handoff96"))
-            self.assertFalse((self.c.data_dir / "jobs").exists())
-        self.assertEqual(
-            self.request("/api/cases/handoff96/recompute", {"goal": "train"})[0], 400
-        )
-        self.assertEqual(
-            self.request("/api/cases/handoff96/recompute", {}, auth=False)[0], 403
-        )
-
-    def test_historical_basketball_record_does_not_create_run(self):
-        _, before, _ = self.request("/api/runs")
-        status, body, _ = self.request("/api/cases/basketball-acceptance")
-        self.assertEqual(status, 200)
-        record = json.loads(body)
-        self.assertTrue(record["not_a_live_run"])
-        self.assertEqual(record["summary"]["actual_ppo_updates"], 5)
-        self.assertFalse(record["summary"]["delivery_recovery"]["gpu_restarted"])
-        _, after, _ = self.request("/api/runs")
-        self.assertEqual(before, after)
 
     def test_unknown_fields_and_unexpected_approval(self):
         status, _, _ = self.request(

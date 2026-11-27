@@ -14,7 +14,7 @@ if config.exists():
 fixture = Path(__file__).absolute().parents[1] / "examples/cpu_fixture.py"
 a = {
     "id": "cpu-transport-check",
-    "task_id": 1,
+    "task_id": 6,
     "title": "CPU执行器连通检查（不评测机器人）",
     "transport": "local",
     "argv": [sys.executable, str(fixture)],

@@ -127,7 +127,7 @@ class AppServer:
                     "clientInfo": {
                         "name": "microduck_agent_rl_lab",
                         "title": "MicroDuck Agent RL Lab",
-                        "version": "0.3.0",
+                        "version": "0.2.0",
                     },
                     "capabilities": {"experimentalApi": True},
                 },

@@ -7,7 +7,7 @@
       "id": "basketball",
       "task_id": 1,
       "title": "篮球平衡",
-      "english": "Basketball Balance",
+      "english": "BASKETBALL BALANCE",
       "description": "保留 LSTM 状态，在自由篮球上持续平衡。",
       "badge": "MuJoCo · 30 秒",
       "note": "已有预训练策略的单种子回放；非本轮 Agent 续训的效果演示。",
@@ -20,22 +20,13 @@
       "report_sha256": "eed1ce614682a1a7867a8c78bb7b9df4e9379fa90718c5d150c9a5175c2532d4",
       "published_sha256": "df322f74d50f71a6c17fa042bb077fb957c2b2fc35c3b041e596be5e295a56cf",
       "bytes": 1656433,
-      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit.",
-      "policies": [
-        {
-          "repository": "https://huggingface.co/HannesVonEssen/microduck-basketball",
-          "revision": "6e61a733aeff338bdd352148819bc99cf9a51491",
-          "artifact": "policy.onnx",
-          "sha256": "e105148b160b3a86170621648215be38dd5018e955930ce182394f4513c7569b",
-          "source_commit": "aa5bd7909873a807fb9f4045f491519c443142e7"
-        }
-      ]
+      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit."
     },
     {
       "id": "stilts",
       "task_id": 3,
       "title": "高跷行走",
-      "english": "Stilts Locomotion",
+      "english": "STILTS LOCOMOTION",
       "description": "让策略、形态和执行器配置保持一致。",
       "badge": "25 cm 高跷 · 10 秒",
       "note": "已有任务专属模型；此段 500 个控制步没有重置。",
@@ -48,23 +39,13 @@
       "report_sha256": "f473f4a9303ef599c6923cb8b578388add3ba07eb2da50eabf9b5ed999dcf00d",
       "published_sha256": "b81d79530cefab76ffff5460778ac1c02fe46de3754eb1b38d807f17535f96bf",
       "bytes": 415746,
-      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit.",
-      "policies": [
-        {
-          "repository": "https://huggingface.co/HannesVonEssen/microduck-stilts",
-          "revision": "371b7e0a8843d215afa768439b9e6ceab6248979",
-          "artifact": "25cm/policy.onnx",
-          "sha256": "04eb9e3cf42f08fc15500ef08b0c5c8524c75383ae13aeed0a5c85247efeb393",
-          "source_repository": "https://github.com/Vottivott/microduck-playground",
-          "source_commit": "c5fcc50219fef01ac9931d0079c583ccbb29b689"
-        }
-      ]
+      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit."
     },
     {
       "id": "swing",
       "task_id": 4,
       "title": "摆动控制",
-      "english": "Swing Control",
+      "english": "SWING CONTROL",
       "description": "观察周期动作、摆动幅度与任务反馈。",
       "badge": "任务专属策略 · 10 秒",
       "note": "历史仿真回放；不表示当前平台已提供该任务的一键训练。",
@@ -77,24 +58,13 @@
       "report_sha256": "6b8006ca1650abf4ee21b0ccb4ec15e3480104d44e2148b7bf5a0e80e66effc8",
       "published_sha256": "484ea8ddce4f57387f84345e84209b7a4bf643c557fb97817367223240b40ed0",
       "bytes": 391382,
-      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit.",
-      "policies": [
-        {
-          "repository": "https://github.com/datawhalechina/every-embodied",
-          "revision": "7a3a42fcf0aca384e3db77668c57437e806c93d6",
-          "artifact": "microduck_swing_alpha050.onnx",
-          "sha256": "037bd16888b1e292eaf63147141445a2512df6ee5b221a318a1aaa17ca166009",
-          "source_repository": "https://github.com/Vottivott/microduck-playground",
-          "source_commit": "c5fcc50219fef01ac9931d0079c583ccbb29b689",
-          "note": "Task-material ONNX; does not match the separately published Hugging Face ONNX."
-        }
-      ]
+      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit."
     },
     {
       "id": "ball-balance",
       "task_id": 5,
       "title": "球面平衡",
-      "english": "Fastsac Balance",
+      "english": "FASTSAC BALANCE",
       "description": "FastSAC 策略驱动球面上的动态平衡。",
       "badge": "MotrixLab · 20 秒",
       "note": "固定 seed 101 的完整回放，无重置；使用独立于篮球 PPO 的模型与接口。",
@@ -107,23 +77,13 @@
       "report_sha256": "7abd65dbedf89133238203084c68cc8fa3804c46fde24d2407ac2e675e7c9356",
       "published_sha256": "86d52a283a41122d5d578929ee0514ed0c8c12d59885ac6b32b620efe5defeb8",
       "bytes": 848475,
-      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit.",
-      "policies": [
-        {
-          "repository": "https://github.com/datawhalechina/every-embodied",
-          "revision": "0b741a02397af216e9f1c8de265009caa107148a",
-          "artifact": "fullscale_22010.onnx",
-          "sha256": "ab98a25585abfd62a4666c5d4568505a081d2bfb2b91de224d2d8b303ee330f3",
-          "source_repository": "https://github.com/Motphys/MotrixLab",
-          "source_commit": "e3496b71eb008b37f41931bfc34caa8f15a69520"
-        }
-      ]
+      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit."
     },
     {
       "id": "ladder",
       "task_id": 6,
       "title": "爬梯上桌",
-      "english": "Skill Handoff",
+      "english": "SKILL HANDOFF",
       "description": "从攀爬到起身，观察两套策略如何交接。",
       "badge": "双策略 · 30 秒",
       "note": "seed 123、环境 17 的一次成功回放，记录站稳 17.06 秒；不替代全回合统计。",
@@ -136,31 +96,13 @@
       "report_sha256": "f8d7074b4953889c1cee38b5521c500cc5b46c3d7bdd2516c4a9064ef0d9e392",
       "published_sha256": "754341f73d73dc55646b99a6e403d4eca7f996cdbedbabdd699666e553228dad",
       "bytes": 854522,
-      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit.",
-      "policies": [
-        {
-          "repository": "https://github.com/datawhalechina/every-embodied",
-          "revision": "14d7c6c93debf01419b21e50b649a06f15881c38",
-          "artifact": "climber.onnx",
-          "sha256": "9d8872e3cc32c7e75f3ac84d5e47b404769d4762043a1e45b3418b3b14bff9a4",
-          "source_repository": "https://github.com/Vottivott/microduck-playground",
-          "source_commit": "f010ef1cefcad49c05c20a4a78f840af83a643b9"
-        },
-        {
-          "repository": "https://github.com/datawhalechina/every-embodied",
-          "revision": "14d7c6c93debf01419b21e50b649a06f15881c38",
-          "artifact": "getup.onnx",
-          "sha256": "11a9693ed87f550c6f6859caaad69c9e86890692c4b6f046a41eaa3ec77d20ad",
-          "source_repository": "https://github.com/Vottivott/microduck-playground",
-          "source_commit": "f010ef1cefcad49c05c20a4a78f840af83a643b9"
-        }
-      ]
+      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit."
     },
     {
       "id": "navigation",
       "task_id": 8,
       "title": "语言导航",
-      "english": "Language Navigation",
+      "english": "LANGUAGE NAVIGATION",
       "description": "“沿着走廊走到盆栽旁，然后停下。”",
       "badge": "LightNav-0 + MPC",
       "note": "使用已有导航与行走模型。按仿真时间播放，推理期间暂停仿真；该次末端距目标约 0.42 米。",
@@ -173,21 +115,15 @@
       "report_sha256": "39248aadd8284d7d1cab3e267a4db129e66c849c58ae60d8086e202db7fbeed3",
       "published_sha256": "8c531cb19b55efacd16fdfd1f7a548edcadbaf614bddae6eb605c40db36ad49d",
       "bytes": 1079044,
-      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit.",
-      "policies": [
-        {
-          "repository": "https://huggingface.co/LightOriginsHQ/LightNav-0",
-          "revision": "826dc5fbfa37afa8293d2e336d329b6ffc0bfb64",
-          "artifact": "model-00001-of-00001.safetensors",
-          "sha256": "ffc4a925378a881afa761865048eb8d07c55cacf5eaf66548b6641c39f67af18"
-        },
-        {
-          "repository": "https://huggingface.co/pollen-robotics/microduck-policies",
-          "revision": "665ae4eb20bfe13bca1ef4ea6d4bb6b4a096e448",
-          "artifact": "alpha_walking.onnx",
-          "sha256": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c"
-        }
-      ]
+      "provenance": "Project-recorded simulation footage; existing task policies, not newly generated at page visit."
     }
-  ]
+  ],
+  "hero": {
+    "video": "assets/hero.mp4",
+    "source": "basketball",
+    "source_start_seconds": 4,
+    "clip_seconds": 12,
+    "speed": 1,
+    "sha256": "2eaed6d758c45165e1cda6afa45f24615b4270fe571083b7aa71b1d82482aa8f"
+  }
 }

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "microduck-agent-rl-lab"
-version = "0.3.0"
+version = "0.2.0"
 description = "A local task-first robot RL laboratory with a tool-using Codex coach"
 readme = "README.md"
 requires-python = ">=3.11"
