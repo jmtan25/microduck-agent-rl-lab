@@ -13,6 +13,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -20,6 +21,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - name: Validate public site assets
+        run: python3 -m unittest discover -s tests -p test_public_site.py -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
