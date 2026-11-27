@@ -89,7 +89,7 @@ class PublicSiteTests(unittest.TestCase):
         for text in [
             "128 / 128",
             "仿真回放",
-            "工作流覆盖 PPO / FastSAC 训练",
+            "强化学习教学",
         ]:
             self.assertIn(text, s)
         self.assertIn("path: site", (ROOT / ".github/workflows/pages.yml").read_text())

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "microduck-agent-rl-lab"
 version = "0.3.0"
-description = "A local task-first robot RL laboratory with a tool-using Codex coach"
+description = "Astra-guided MicroDuck reinforcement learning teaching and practice"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "Apache-2.0"}

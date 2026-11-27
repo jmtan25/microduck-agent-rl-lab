@@ -1,5 +1,7 @@
 # Contributing
 
+The product focuses on MicroDuck reinforcement-learning teaching and practice. User-facing contributions should help beginners connect a task goal, reward settings, parameter choices and observed results. Keep implementation details in technical documentation and preserve the approved visual design.
+
 Use Python 3.11+ and run `PYTHONPATH=src python3 -m unittest discover -s tests -v`.
 Keep the core CPU path dependency-free. Do not call models, GPUs or hardware from automated tests.
 

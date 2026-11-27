@@ -3,7 +3,7 @@
     "id": 1,
     "category": "平衡控制",
     "title": "篮球上保持平衡",
-    "goal": "让小鸭子在篮球上保持平衡；先评测已有策略，再决定如何改善受扰动后的表现。",
+    "goal": "我刚接触 MicroDuck，想让鸭子在篮球上保持平衡。请先讲清任务目标与奖励，再结合已有结果建议一次参数对照练习。",
     "tags": [
       "PPO",
       "已有模型",
@@ -32,7 +32,7 @@
     "issue": "检查跌倒时刻和扰动后的表现",
     "slug": "basketball",
     "kind": "trainable",
-    "summary": "让 Astra 结合训练反馈提出奖励权重和超参数方案，执行 PPO 续训并评估候选。",
+    "summary": "和 Astra 一起理解平衡奖励、动作平滑和学习率，通过 PPO 续训观察参数变化与评测反馈。",
     "knowledge": [
       {
         "id": "basketball-contract",
@@ -109,7 +109,7 @@
     "id": 2,
     "category": "鲁棒性评测",
     "title": "评测扰动后的恢复表现",
-    "goal": "在相同场景下比较不同方向的扰动，保存恢复过程，并找出需要改进的情况。",
+    "goal": "请带我理解怎样评估受扰后的恢复表现，先说明需要关注的指标，再安排一轮评测观察。",
     "tags": [
       "物理交互",
       "已有策略",
@@ -138,7 +138,7 @@
     "issue": "比较施力前后运动与接触",
     "slug": "disturbance",
     "kind": "evaluation",
-    "summary": "调用行走策略与扰动场景，记录控制表现、重置和恢复情况。",
+    "summary": "从施加扰动到观察恢复，学习怎样设计评测、读懂终止和重置记录。",
     "knowledge": [
       {
         "id": "disturbance-contract",
@@ -203,7 +203,7 @@
     "id": 3,
     "category": "形态适配",
     "title": "让小鸭子踩高跷行走",
-    "goal": "在指定高跷高度下稳定行走，先验证匹配策略，再由 Coach 提出必要的训练调整。",
+    "goal": "我想练 25 cm 高跷行走。先帮我核对模型与形态，再解释续训中哪些设置值得关注。",
     "tags": [
       "PPO",
       "形态参数",
@@ -232,7 +232,7 @@
     "issue": "定位支撑、姿态或执行器问题",
     "slug": "stilts",
     "kind": "trainable",
-    "summary": "连接高跷策略的 PPO 续训、ONNX 导出与同条件候选评测。",
+    "summary": "比较高跷形态、模型与训练设置，学习怎样在匹配的环境里继续训练。",
     "knowledge": [
       {
         "id": "stilts-contract",
@@ -298,7 +298,7 @@
     "id": 4,
     "category": "周期运动",
     "title": "完成稳定摆动与旋转",
-    "goal": "让小鸭子完成稳定的摆动或旋转，保存原策略对照并验证候选是否真正改善。",
+    "goal": "想让鸭子摆得更稳。请解释现有奖励的作用，结合已有结果安排一次奖励权重或学习率的单因素对照。",
     "tags": [
       "PPO",
       "奖励设计",
@@ -327,7 +327,7 @@
     "issue": "分析节奏、姿态与奖励反馈",
     "slug": "swing",
     "kind": "trainable",
-    "summary": "围绕摆动目标调整奖励权重和学习率，衔接训练、导出与回放。",
+    "summary": "让 Astra 结合摆动幅度和节奏，讲解奖励项并提出参数对照练习。",
     "knowledge": [
       {
         "id": "swing-contract",
@@ -393,7 +393,7 @@
     "id": 5,
     "category": "平衡控制",
     "title": "运行并改进球面平衡",
-    "goal": "跑通球面平衡策略，评估稳定性，并在需要时用 FastSAC 生成和验证新候选。",
+    "goal": "请先解释 FastSAC、观测归一化和动作尺度，再给出这项任务的续训与评测计划。",
     "tags": [
       "FastSAC",
       "MotrixLab",
@@ -422,7 +422,7 @@
     "issue": "分析动作后处理和失稳原因",
     "slug": "fastsac-balance",
     "kind": "trainable",
-    "summary": "连接 MotrixLab FastSAC 的模型恢复、超参数配置、训练与评测。",
+    "summary": "通过球面平衡认识 FastSAC，理解归一化、动作尺度与学习率的作用。",
     "knowledge": [
       {
         "id": "fastsac-balance-contract",
@@ -488,7 +488,7 @@
     "id": 6,
     "category": "技能衔接",
     "title": "爬梯上桌并站稳",
-    "goal": "让小鸭子爬梯上桌并连续站稳10秒；先分析已有失败，再给出可验证的改进方案。",
+    "goal": "帮我理解攀爬和起身两套策略如何交接，带我读已有记录，再建议下一步练什么。",
     "tags": [
       "双策略",
       "PPO",
@@ -517,7 +517,7 @@
     "issue": "区分未交接与接手后失败",
     "slug": "ladder-handoff",
     "kind": "trainable",
-    "summary": "连接爬梯与起身策略，支持交接评测、起身策略续训和历史案例复算。",
+    "summary": "从攀爬到起身，学习两个技能如何交接，以及为什么要关注训练初始状态。",
     "knowledge": [
       {
         "id": "ladder-handoff-contract",
@@ -597,7 +597,7 @@
     "id": 7,
     "category": "部署工作流",
     "title": "将策略接入 RDK X5",
-    "goal": "把选定策略部署到RDK X5，验证板端输出与浮点模型对齐，并保存运行结果。",
+    "goal": "请带我理解 ONNX 到 HBM 的部署过程，核对输入输出，再检查板端实践需要哪些条件。",
     "tags": [
       "ONNX → HBM",
       "BPU",
@@ -626,7 +626,7 @@
     "issue": "检查量化、输入变换与模型切换",
     "slug": "rdk-deployment",
     "kind": "deployment",
-    "summary": "上传并切换 RDK 模型，连接板端推理与工作站仿真，回传运行记录。",
+    "summary": "把策略接到 RDK，认识模型格式、板端推理与仿真验证。",
     "knowledge": [
       {
         "id": "rdk-deployment-contract",
@@ -691,7 +691,7 @@
     "id": 8,
     "category": "导航工作流",
     "title": "按语言指令完成导航",
-    "goal": "让小鸭子按语言指令走到指定目标，记录预测轨迹、实际运动与停止原因。",
+    "goal": "请解释从语言指令到预测轨迹、再到行走控制的过程。先检查环境，再安排一轮导航观察练习。",
     "tags": [
       "LightNav-0",
       "MPC",
@@ -720,7 +720,7 @@
     "issue": "比较预测轨迹与实际到达情况",
     "slug": "language-navigation",
     "kind": "inference",
-    "summary": "启动导航模型服务，执行视觉语言导航并收集轨迹、视频与停止信息。",
+    "summary": "跟着语言导航任务，理解视觉输入、预测轨迹与行走控制的分工。",
     "knowledge": [
       {
         "id": "language-navigation-contract",
