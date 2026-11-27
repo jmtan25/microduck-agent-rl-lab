@@ -12,6 +12,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     permissions:
       contents: read
       actions: read
@@ -25,12 +27,15 @@ jobs:
       - name: Validate public site assets
         run: python3 -m unittest discover -s tests -p test_public_site.py -v
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5.0.0
+        id: upload
         with:
           path: site
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
       - name: Wait for uploaded Pages artifact metadata
         env:
           GH_TOKEN: ${{ github.token }}
+          UPLOADED_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
         run: |
           python3 - <<'PYTHON'
           import json, os, time, urllib.request, urllib.error
@@ -45,7 +50,7 @@ jobs:
               try:
                   with urllib.request.urlopen(request, timeout=5) as response:
                       artifacts = json.load(response)["artifacts"]
-                  if any(a["name"] == "github-pages" and not a["expired"] for a in artifacts):
+                  if any(a["name"] == os.environ["PAGES_ARTIFACT_NAME"] and str(a["id"]) == os.environ["UPLOADED_ARTIFACT_ID"] and not a["expired"] for a in artifacts):
                       print("Pages artifact metadata is ready")
                       break
               except (urllib.error.URLError, TimeoutError):
@@ -55,4 +60,6 @@ jobs:
               raise SystemExit("Pages artifact metadata was not ready within 60 seconds")
           PYTHON
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
