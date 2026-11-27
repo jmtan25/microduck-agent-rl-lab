@@ -59,7 +59,49 @@ jobs:
           else:
               raise SystemExit("Pages artifact metadata was not ready within 60 seconds")
           PYTHON
-      - id: deployment
-        uses: actions/deploy-pages@v5.0.1
+      - name: Deploy the verified Pages artifact
+        id: deployment
+        uses: actions/github-script@v8
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
         with:
-          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
+          script: |
+            // Use the same Pages API and OIDC authorization as actions/deploy-pages.
+            // The upload already returned the exact ID; no separate artifact-name lookup.
+            const artifactId = Number(process.env.PAGES_ARTIFACT_ID);
+            if (!Number.isSafeInteger(artifactId) || artifactId <= 0) {
+              throw new Error('Upload did not return a valid artifact ID');
+            }
+            const oidcToken = await core.getIDToken();
+            const {data: deployment} = await github.request(
+              'POST /repos/{owner}/{repo}/pages/deployments', {
+                ...context.repo,
+                artifact_id: artifactId,
+                pages_build_version: context.sha,
+                oidc_token: oidcToken
+              }
+            );
+            const deploymentId = String(deployment.id || deployment.status_url?.split('/').pop() || context.sha);
+            core.setOutput('page_url', deployment.page_url);
+            const args = {...context.repo, deploymentId};
+            const terminalErrors = new Set(['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost']);
+            let succeeded = false;
+            try {
+              const deadline = Date.now() + 600000;
+              while (Date.now() < deadline) {
+                const {data: state} = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{deploymentId}', args);
+                core.info('Pages deployment status: ' + state.status);
+                if (state.status === 'succeed') {
+                  succeeded = true;
+                  break;
+                }
+                if (terminalErrors.has(state.status)) throw new Error('Pages deployment: ' + state.status);
+                await new Promise(resolve => setTimeout(resolve, 5000));
+              }
+              if (!succeeded) throw new Error('Pages deployment exceeded 10 minutes');
+            } finally {
+              if (!succeeded) {
+                await github.request('POST /repos/{owner}/{repo}/pages/deployments/{deploymentId}/cancel', args)
+                  .catch(() => core.warning('Could not cancel the unsuccessful deployment'));
+              }
+            }
