@@ -63,7 +63,7 @@ out.mkdir(exist_ok=True)
 manifest = {
     str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths
 }
-archive = out / "microduck-agent-rl-lab-0.2.0.zip"
+archive = out / "microduck-agent-rl-lab-0.3.0.zip"
 with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
     for p in paths:
         z.write(p, "microduck-agent-rl-lab/" + str(p.relative_to(root)))

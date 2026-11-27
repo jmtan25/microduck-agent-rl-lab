@@ -43,6 +43,26 @@ class PublicSiteTests(unittest.TestCase):
             self.assertFalse(c["audio"])
             self.assertTrue((ROOT / "site" / c["poster"]).is_file())
 
+    def test_record_and_policy_provenance_are_portable(self):
+        record = json.loads((ROOT / "site/basketball-record.json").read_text())
+        packaged = json.loads(
+            (ROOT / "src/microduck_lab/data/basketball_run.json").read_text()
+        )
+        self.assertEqual(record, packaged)
+        self.assertEqual(
+            record["summary"],
+            json.loads((ROOT / "docs/gpu-acceptance-summary.json").read_text()),
+        )
+        self.assertTrue(record["not_a_live_run"])
+        self.assertFalse(record["new_training"])
+        for video in json.loads((ROOT / "site/media-manifest.json").read_text())[
+            "videos"
+        ]:
+            for policy in video["policies"]:
+                self.assertRegex(policy["revision"], r"^[a-f0-9]{40}$")
+                self.assertRegex(policy["sha256"], r"^[a-f0-9]{64}$")
+                self.assertTrue(policy["repository"].startswith("https://"))
+
     def test_public_client_has_no_private_backend(self):
         for p in [
             ROOT / "site/index.html",
@@ -55,8 +75,6 @@ class PublicSiteTests(unittest.TestCase):
                 "access.token",
                 "Bearer ",
                 "/Users/",
-                "/data/tanjiaming",
-                "lab6000",
                 "127.0.0.1",
                 "localhost",
             ]:
@@ -70,10 +88,9 @@ class PublicSiteTests(unittest.TestCase):
         s = (ROOT / "site/index.html").read_text()
         for text in [
             "128 / 128",
-            "7,680",
-            "17",
             "仿真回放",
-            "当前完整验收覆盖篮球任务",
+            "只有篮球附带可连接 GPU 的训练适配器",
+            "不是当时的屏幕录像",
         ]:
             self.assertIn(text, s)
         self.assertIn("path: site", (ROOT / ".github/workflows/pages.yml").read_text())

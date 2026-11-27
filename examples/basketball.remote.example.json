@@ -1,0 +1,5 @@
+{
+  "python": "/srv/example-microduck/.venv/bin/python",
+  "source_repo": "/srv/example-microduck/vendor/basketball-release",
+  "checkpoint": "/srv/example-microduck/artifacts/basketball/checkpoint.pt"
+}

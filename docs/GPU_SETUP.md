@@ -1,6 +1,8 @@
 # 换一台GPU服务器：一键接入篮球训练工作流
 
-v0.2首先打通篮球任务。其它七类任务可继续查询、分析；不能将它们写成已完成同样的GPU接入。
+目前已接通篮球训练适配器。爬梯提供评测复算，其余任务提供资料与视频。
+
+以下命令均在已按 README 安装的仓库根目录执行，不依赖 shell 激活。
 
 连接只准备环境并进行CPU通信验证，不会启动训练。实际流程仍是：Coach起草实验卡 → 用户确认 → 基线评测 → PPO续训 → 候选评测 → 校验与下载产物 → Astra自动复核。
 
@@ -25,10 +27,10 @@ macOS可以双击根目录的`ConnectGPU.command`，按提示填写SSH别名及�
 ```
 
 ```bash
-microduck-lab connect --host my-gpu --root /srv/my-microduck
+.venv/bin/microduck-lab connect --host my-gpu --root /srv/my-microduck
 ```
 
-非标准布局只需提供一个私有JSON，无需改Python代码：
+非标准布局可复制 `examples/basketball.remote.example.json` 为 `basketball.local.json`，按自己的服务器路径修改，无需改 Python 代码：
 
 ```json
 {
@@ -39,13 +41,13 @@ microduck-lab connect --host my-gpu --root /srv/my-microduck
 ```
 
 ```bash
-microduck-lab connect --host my-gpu --profile basketball.local.json
+.venv/bin/microduck-lab connect --host my-gpu --profile basketball.local.json
 ```
 
 ## 全新环境
 
 ```bash
-microduck-lab connect --host my-gpu --bootstrap
+.venv/bin/microduck-lab connect --host my-gpu --bootstrap
 ```
 
 默认安装到服务器用户目录下的独立应用目录。可用`--root /your/data/basketball`指定模型与环境位置，用`--remote-root /your/data/lab-runtime`指定平台运行时与新作业位置。
@@ -64,7 +66,7 @@ microduck-lab connect --host my-gpu --bootstrap
 如果本地已有对应版本的两个公开资产，可以通过SSH同步：
 
 ```bash
-microduck-lab connect --host my-gpu --bootstrap --asset-cache ./artifacts/basketball
+.venv/bin/microduck-lab connect --host my-gpu --bootstrap --asset-cache ./artifacts/basketball
 ```
 
 缓存目录需要同时含`source.tar.gz`和`checkpoint.pt`；也可放入同一固定commit的`bam.tar.gz`（SHA256：`71e3b7f3a791c9577b934cb13154509892341b0006414d922fca0ace53cb8371`）。客户端和服务器核对相同的SHA256，不接受另一版本文件冒充。该选项只解决模型/源码传输；服务器安装依赖仍需访问PyPI、GitHub归档服务或自己的合法包缓存。

@@ -88,3 +88,8 @@ def digest(path):
         for chunk in iter(lambda: f.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def basketball_record():
+    """Read the packaged historical record; never execute a model or GPU job."""
+    return load("basketball_run")

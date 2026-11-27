@@ -1,0 +1,106 @@
+{
+  "id": "basketball-acceptance",
+  "title": "一次篮球 PPO 续训记录",
+  "kind": "recorded_training_workflow",
+  "recorded_date": "2026-11-27",
+  "not_a_live_run": true,
+  "new_training": false,
+  "summary": {
+    "kind": "basketball_train_evaluate",
+    "baseline": {
+      "survivors": 128,
+      "episodes": 128,
+      "survival_fraction": 1.0
+    },
+    "candidate": {
+      "survivors": 128,
+      "episodes": 128,
+      "survival_fraction": 1.0
+    },
+    "difference_pp": 0.0,
+    "actual_ppo_updates": 5,
+    "new_transitions": 7680,
+    "learning_rates_applied": [
+      1e-05
+    ],
+    "restore_checks": {
+      "actor_state_dict": true,
+      "critic_state_dict": true,
+      "optimizer_state_dict": true
+    },
+    "actor_trainable_max_change": 0.0008336380124092102,
+    "source_checkpoint_sha256": "57a322eff092cb71e7cba831791232f0cc4fd45ede0441cad6d87813b0033e41",
+    "candidate_checkpoint_sha256": "986146b94f9348946579c97ca091dacd6a73a06f8de33456716be162f1154fa3",
+    "original_checkpoint_unchanged": true,
+    "gpu_job_seconds": 254.54015803337097,
+    "evaluation_seeds": [
+      271101,
+      271102
+    ],
+    "date": "2026-11-27",
+    "gpu_job_wall_seconds": 254.74612832069397,
+    "gpu_hours": 0.07076281342241499,
+    "immutable_artifacts_verified": 17,
+    "delivery_recovery": {
+      "gpu_restarted": false,
+      "original_error": "Artifact transfer failed",
+      "excluded_volatile_files": [
+        "progress.json"
+      ],
+      "immutable_artifacts_verified": 17
+    },
+    "gpu_execution_count": 1,
+    "engineering_acceptance": "passed_after_CPU_only_delivery_recovery_and_evidence_review",
+    "stable_performance_improvement_claim": false,
+    "fresh_environment_preflight": {
+      "ready": true,
+      "python_version": "3.12.14",
+      "packages": {
+        "torch": "2.9.1",
+        "mjlab": "1.3.0",
+        "mujoco": "3.10.0",
+        "mujoco-warp": "3.8.1",
+        "warp-lang": "1.12.0",
+        "rsl-rl-lib": "5.0.1",
+        "onnxruntime": "1.24.4",
+        "numpy": "2.4.1",
+        "better-actuator-models": "1.0.1"
+      },
+      "ssh_cpu_test_passed": true,
+      "gpu_test_in_fresh_environment": false,
+      "same_physical_host": true
+    }
+  },
+  "stages": [
+    {
+      "id": "approval",
+      "title": "确认实验卡",
+      "text": "已有篮球 checkpoint；64 个环境，5 轮 PPO，学习率 1e-5。基线和候选各做 128 回合评测。用户确认后启动，原 checkpoint 单独保留。"
+    },
+    {
+      "id": "baseline",
+      "title": "评测基线",
+      "text": "种子 271101 和 271102 各 64 回合；首回合存活满 10 秒算成功。两批均为 64/64，合计 128/128。"
+    },
+    {
+      "id": "training",
+      "title": "续训并保存 checkpoint",
+      "text": "actor、critic 和 Adam 的完整状态恢复检查通过；学习率实际为 1e-5。执行 5 轮更新，新增 7,680 条交互，actor 参数最大变化约 0.000834。"
+    },
+    {
+      "id": "candidate",
+      "title": "评测候选",
+      "text": "使用相同两个种子和口径，候选仍为 128/128。评测时策略保持冻结；这个短程结果没有显示成功率提升。"
+    },
+    {
+      "id": "delivery",
+      "title": "只补传，没有重训",
+      "text": "GPU 计算结束后，进度文件继续变化，导致首次回传校验失败。修复后仅恢复传输，核对并取回 17 个稳定产物；没有再次启动 GPU。"
+    },
+    {
+      "id": "review",
+      "title": "读取结果并复核",
+      "text": "Coach 实际读取训练和评测结果。补查分种子 JSON、恢复审计与交接回执后，确认工程链路通过；保留原基线，不追加训练。"
+    }
+  ]
+}

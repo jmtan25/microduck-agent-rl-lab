@@ -2,7 +2,6 @@ MicroDuck Agent RL Lab
 Copyright 2026 MicroDuck Agent RL Lab contributors
 
 New platform implementation: Apache License, Version 2.0.
-Primary implementation, testing and research execution were performed with Coding Agents under a user's project goals and resource authorization.
 
 MicroDuck is an upstream robotics project; this package is an independent personal engineering prototype, not an official MicroDuck or OpenAI product.
 Task workflows and interface knowledge were informed by Datawhale every-embodied, Microduck Playground, Pollen Robotics MicroDuck / microduck_rl, HannesVonEssen's MicroDuck basketball release, MotrixLab, and LightOrigins LightNav-0.

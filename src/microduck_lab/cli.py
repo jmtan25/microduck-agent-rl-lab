@@ -11,9 +11,15 @@ def main():
         description="MicroDuck Agent RL Lab · local task-oriented Coach"
     )
     p.add_argument(
-        "command", choices=["serve", "doctor", "connect"], nargs="?", default="serve"
+        "command",
+        choices=["serve", "doctor", "connect", "recompute"],
+        nargs="?",
+        default="serve",
     )
     p.add_argument("--data-dir")
+    p.add_argument(
+        "--output", help="JSON destination for the fixed handoff96 recomputation"
+    )
     p.add_argument("--workspace")
     p.add_argument("--port", type=int, default=8768)
     p.add_argument("--open", action="store_true")
@@ -40,6 +46,24 @@ def main():
     p.add_argument("--uv-cache", help="Optional remote uv package cache to reuse")
     args = p.parse_args()
     try:
+        if args.command == "recompute":
+            from pathlib import Path
+            from .catalog import analyze
+
+            result = analyze("handoff96")
+            text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+            if args.output:
+                path = Path(args.output)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text)
+                counts = ", ".join(
+                    f"{model}={values['successes']}/{values['trials']}"
+                    for model, values in result["totals"].items()
+                )
+                print(f"Recomputed handoff96: {counts}. JSON: {path}")
+            else:
+                print(text, end="")
+            return
         conf = Config.load(args.data_dir, args.workspace)
         if conf.codex_binary == "codex" and not shutil.which("codex"):
             from pathlib import Path

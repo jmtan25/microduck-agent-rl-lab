@@ -189,6 +189,8 @@ def make_server(config, port=8768):
                     200, p.read_bytes(), "application/octet-stream", attachment=True
                 )
 
+            if path == "/api/cases/basketball-acceptance":
+                return self.send(200, catalog.basketball_record())
             if path == "/api/status":
                 return self.send(
                     200,
@@ -254,6 +256,9 @@ def make_server(config, port=8768):
                 validate(d, obj({}))
                 return self.send(200, app.reload())
 
+            if path == "/api/cases/handoff96/recompute":
+                validate(d, obj({}))
+                return self.send(201, app.manager.recompute_handoff())
             if path == "/api/provider/check":
                 validate(d, obj({}))
                 return self.send(200, app.manager.check_provider())
