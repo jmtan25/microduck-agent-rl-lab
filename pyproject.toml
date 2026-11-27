@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "microduck-agent-rl-lab"
+version = "0.2.0"
+description = "A local task-first robot RL laboratory with a tool-using Codex coach"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = []
+
+[project.scripts]
+microduck-lab = "microduck_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+microduck_lab = ["static/*", "data/*.json"]

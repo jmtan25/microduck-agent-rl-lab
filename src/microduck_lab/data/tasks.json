@@ -1,0 +1,816 @@
+[
+  {
+    "id": 1,
+    "category": "平衡控制",
+    "title": "篮球上保持平衡",
+    "goal": "让小鸭子在篮球上保持平衡；先评测已有策略，再决定如何改善受扰动后的表现。",
+    "tags": [
+      "PPO",
+      "已有模型",
+      "可续训"
+    ],
+    "resource": "篮球策略与仿真环境；新 GPU 作业需预算授权",
+    "accept": "冻结评测条件，检查存活与恢复表现",
+    "assets": [
+      [
+        "预训练策略",
+        "检查来源和版本"
+      ],
+      [
+        "训练与评测入口",
+        "既有受限 Coach 原型"
+      ],
+      [
+        "历史运行记录",
+        "可追查决策与结果"
+      ]
+    ],
+    "note": "核对实际采样量、更新次数与参数生效，再判断训练带来了什么变化。",
+    "trainable": true,
+    "inspect": "核对模型、观测和动作接口",
+    "baseline": "运行已有篮球策略基线",
+    "issue": "检查跌倒时刻和扰动后的表现",
+    "slug": "basketball",
+    "kind": "trainable",
+    "summary": "从已有策略开始，按真实表现决定是否需要训练改进。",
+    "knowledge": [
+      {
+        "id": "basketball-contract",
+        "title": "任务与验收",
+        "text": "冻结评测条件，检查存活与恢复表现",
+        "evidence_level": "documented_task_contract"
+      },
+      {
+        "id": "basketball-experience",
+        "title": "已记录经验",
+        "text": "核对实际采样量、更新次数与参数生效，再判断训练带来了什么变化。",
+        "evidence_level": "case_specific_observation_not_universal_rule"
+      },
+      {
+        "id": "basketball-practice-1",
+        "title": "策略接口",
+        "text": "该版本篮球 actor 接收61维观测，输出14维关节目标相关动作，并跨控制周期传递LSTM h/c。actor不直接读取球状态。需要保持配套动作映射和BAM执行器，不能把输出直接解释为力矩。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "basketball-practice-2",
+        "title": "运行节奏",
+        "text": "已有版本使用0.02秒控制周期和0.005秒物理步长。零输入推理只验证形状与有限值；行为验证必须读取当前物理观测并闭环推进。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "basketball-practice-3",
+        "title": "记忆实验",
+        "text": "既有三个相同起点对照中，每步清空LSTM状态更早终止。该小样本支持检查时序接口，不能推广为全部模型的成功率结论；它不同于执行器延迟历史。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "basketball-practice-4",
+        "title": "续训契约",
+        "text": "续训应恢复任务匹配的actor、critic、优化器和归一化信息。用实际采样数和更新计数报告预算；短程smoke不是训练出新技能的证据。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      }
+    ],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "Task1_篮球平衡_学习与实验.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Datawhale · MicroDuck任务资料",
+        "url": "https://github.com/datawhalechina/every-embodied",
+        "relationship": "Learning/task resources informed the workflow; no upstream notebooks or code bundled."
+      },
+      {
+        "title": "Microduck Playground / upstream task resources",
+        "url": "https://github.com/Vottivott/microduck-playground",
+        "relationship": "External code/assets; not bundled or claimed as authored here."
+      },
+      {
+        "title": "MicroDuck篮球预训练模型",
+        "url": "https://huggingface.co/HannesVonEssen/microduck-basketball",
+        "relationship": "External model; weights not bundled."
+      }
+    ],
+    "capabilities": {
+      "cpu_inspection": true,
+      "archived_case_analysis": true,
+      "live_training": "requires_configured_adapter_and_approval",
+      "live_simulation": "requires_configured_adapter_and_approval",
+      "unified_multi_task_policy": false
+    }
+  },
+  {
+    "id": 2,
+    "category": "鲁棒性评测",
+    "title": "评测扰动后的恢复表现",
+    "goal": "在相同场景下比较不同方向的扰动，保存恢复过程，并找出需要改进的情况。",
+    "tags": [
+      "物理交互",
+      "已有策略",
+      "失败分析"
+    ],
+    "resource": "物理交互环境与对应行走模型",
+    "accept": "固定其它条件，保留施力、轨迹和重置记录",
+    "assets": [
+      [
+        "行走策略与交互场景",
+        "需检查版本"
+      ],
+      [
+        "参考 Notebook",
+        "已定位上游资料"
+      ],
+      [
+        "扰动与回放接口",
+        "待统一接入"
+      ]
+    ],
+    "note": "先验证真实施加了什么扰动，再解释结果；已有交互入口不等于已经有专门的抗扰动训练任务。",
+    "trainable": false,
+    "inspect": "检查扰动接口和策略配置",
+    "baseline": "运行受控扰动对照",
+    "issue": "比较施力前后运动与接触",
+    "slug": "disturbance",
+    "kind": "evaluation",
+    "summary": "对已有行走策略施加受控扰动，记录它如何恢复或失败。",
+    "knowledge": [
+      {
+        "id": "disturbance-contract",
+        "title": "任务与验收",
+        "text": "固定其它条件，保留施力、轨迹和重置记录",
+        "evidence_level": "documented_task_contract"
+      },
+      {
+        "id": "disturbance-experience",
+        "title": "已记录经验",
+        "text": "先验证真实施加了什么扰动，再解释结果；已有交互入口不等于已经有专门的抗扰动训练任务。",
+        "evidence_level": "case_specific_observation_not_universal_rule"
+      },
+      {
+        "id": "disturbance-practice-1",
+        "title": "任务边界",
+        "text": "扰动任务复用明确指定的已有行走策略，属于接口与受控回放；没有独立的抗扰动训练模型。不能从脚本存在推断抗扰能力已训练成功。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "disturbance-practice-2",
+        "title": "闭环检查",
+        "text": "先检查观测、14维动作、关节目标及物理更新，再检查施力的方向、时刻和大小。保留施力日志与重置原因，避免将自动重置后的片段拼成一次成功。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "disturbance-practice-3",
+        "title": "部署边界",
+        "text": "工作站承担物理仿真，选配RDK负责HBM推理；未连接板端时保留未运行标记。运行时示例成功不能替代当前任务的板端闭环验证。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      }
+    ],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "references/official_task2.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Datawhale · MicroDuck任务资料",
+        "url": "https://github.com/datawhalechina/every-embodied",
+        "relationship": "Learning/task resources informed the workflow; no upstream notebooks or code bundled."
+      },
+      {
+        "title": "Microduck Playground / upstream task resources",
+        "url": "https://github.com/Vottivott/microduck-playground",
+        "relationship": "External code/assets; not bundled or claimed as authored here."
+      }
+    ],
+    "capabilities": {
+      "cpu_inspection": true,
+      "archived_case_analysis": true,
+      "live_training": "not_a_training_task",
+      "live_simulation": "requires_configured_adapter_and_approval",
+      "unified_multi_task_policy": false
+    }
+  },
+  {
+    "id": 3,
+    "category": "形态适配",
+    "title": "让小鸭子踩高跷行走",
+    "goal": "在指定高跷高度下稳定行走，先验证匹配策略，再由 Coach 提出必要的训练调整。",
+    "tags": [
+      "PPO",
+      "形态参数",
+      "难度递进"
+    ],
+    "resource": "对应高度的场景、策略和训练 checkpoint",
+    "accept": "同条件比较稳定性、姿态与动作",
+    "assets": [
+      [
+        "25 cm / 200 cm 任务材料",
+        "模型分别匹配"
+      ],
+      [
+        "BAM 执行器配置",
+        "任务专用"
+      ],
+      [
+        "推理与续训记录",
+        "已有保存输出"
+      ]
+    ],
+    "note": "几何、质量和策略应成套核对，不能只换高跷高度就默认旧策略仍适用。",
+    "trainable": true,
+    "inspect": "核对高跷形态与模型",
+    "baseline": "运行匹配配置的基线",
+    "issue": "定位支撑、姿态或执行器问题",
+    "slug": "stilts",
+    "kind": "trainable",
+    "summary": "检查高跷形态和策略匹配，再规划基线验证与难度递进。",
+    "knowledge": [
+      {
+        "id": "stilts-contract",
+        "title": "任务与验收",
+        "text": "同条件比较稳定性、姿态与动作",
+        "evidence_level": "documented_task_contract"
+      },
+      {
+        "id": "stilts-experience",
+        "title": "已记录经验",
+        "text": "几何、质量和策略应成套核对，不能只换高跷高度就默认旧策略仍适用。",
+        "evidence_level": "case_specific_observation_not_universal_rule"
+      },
+      {
+        "id": "stilts-practice-1",
+        "title": "形态与策略",
+        "text": "任务入口为Mjlab-Stilt-Flat-MicroDuck。形态、质量、执行器配置与专属checkpoint应成套绑定；不同高跷高度的策略不可混作同一基线。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "stilts-practice-2",
+        "title": "续训前提",
+        "text": "原始材料将训练默认关闭，只有任务、实验、run及checkpoint明确匹配后才续训。保留原模型，候选另存；PPO损失变化不能替代固定场景行为评测。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "stilts-practice-3",
+        "title": "部署核验",
+        "text": "导出应包含观测归一化，检查模型真实输入形状、动作单位和匹配的HBM；不能将另一形态的推理图用于当前任务并声称验证成功。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      }
+    ],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task3_20261019/topic/03-Notebook/03_高跷行走_课程与ONNX_BPU.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Datawhale · MicroDuck任务资料",
+        "url": "https://github.com/datawhalechina/every-embodied",
+        "relationship": "Learning/task resources informed the workflow; no upstream notebooks or code bundled."
+      },
+      {
+        "title": "Microduck Playground / upstream task resources",
+        "url": "https://github.com/Vottivott/microduck-playground",
+        "relationship": "External code/assets; not bundled or claimed as authored here."
+      }
+    ],
+    "capabilities": {
+      "cpu_inspection": true,
+      "archived_case_analysis": true,
+      "live_training": "requires_configured_adapter_and_approval",
+      "live_simulation": "requires_configured_adapter_and_approval",
+      "unified_multi_task_policy": false
+    }
+  },
+  {
+    "id": 4,
+    "category": "周期运动",
+    "title": "完成稳定摆动与旋转",
+    "goal": "让小鸭子完成稳定的摆动或旋转，保存原策略对照并验证候选是否真正改善。",
+    "tags": [
+      "PPO",
+      "奖励设计",
+      "行为对照"
+    ],
+    "resource": "对应场景、策略和完整续训 checkpoint",
+    "accept": "固定任务条件，比较节奏、幅度与稳定性",
+    "assets": [
+      [
+        "摆动与旋转场景",
+        "已定位"
+      ],
+      [
+        "任务策略与奖励配置",
+        "可供检查"
+      ],
+      [
+        "候选与基线记录",
+        "独立保留"
+      ]
+    ],
+    "note": "训练生成的是候选，不自动替换原模型；行为变化需要经过固定评测。",
+    "trainable": true,
+    "inspect": "检查任务目标和奖励配置",
+    "baseline": "运行原策略行为基线",
+    "issue": "分析节奏、姿态与奖励反馈",
+    "slug": "swing",
+    "kind": "trainable",
+    "summary": "以动作节奏和任务结果为依据，推进奖励或训练配置改进。",
+    "knowledge": [
+      {
+        "id": "swing-contract",
+        "title": "任务与验收",
+        "text": "固定任务条件，比较节奏、幅度与稳定性",
+        "evidence_level": "documented_task_contract"
+      },
+      {
+        "id": "swing-experience",
+        "title": "已记录经验",
+        "text": "训练生成的是候选，不自动替换原模型；行为变化需要经过固定评测。",
+        "evidence_level": "case_specific_observation_not_universal_rule"
+      },
+      {
+        "id": "swing-practice-1",
+        "title": "训练入口",
+        "text": "摆动任务使用Mjlab-SwingPump-MicroDuck及其专属checkpoint。任务效果关注节奏、幅度与稳定性；不能用一般行走checkpoint代替摆动模型。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "swing-practice-2",
+        "title": "预算与候选",
+        "text": "迭代数是采样和优化的轮数。交互量还取决于环境数与每轮采样长度；保存实际计数。训练得到的候选需要独立评测，原始策略保持可回退。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "swing-practice-3",
+        "title": "导出与回放",
+        "text": "已有工作流将PyTorch训练策略导出ONNX，再对照真实观测上的动作。视频和日志需要对应同一个模型版本。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      }
+    ],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task4_20261020/topic/03-Notebook/04_摆动旋转_ONNX_BPU_MuJoCo.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Datawhale · MicroDuck任务资料",
+        "url": "https://github.com/datawhalechina/every-embodied",
+        "relationship": "Learning/task resources informed the workflow; no upstream notebooks or code bundled."
+      },
+      {
+        "title": "Microduck Playground / upstream task resources",
+        "url": "https://github.com/Vottivott/microduck-playground",
+        "relationship": "External code/assets; not bundled or claimed as authored here."
+      }
+    ],
+    "capabilities": {
+      "cpu_inspection": true,
+      "archived_case_analysis": true,
+      "live_training": "requires_configured_adapter_and_approval",
+      "live_simulation": "requires_configured_adapter_and_approval",
+      "unified_multi_task_policy": false
+    }
+  },
+  {
+    "id": 5,
+    "category": "平衡控制",
+    "title": "运行并改进球面平衡",
+    "goal": "跑通球面平衡策略，评估稳定性，并在需要时用 FastSAC 生成和验证新候选。",
+    "tags": [
+      "FastSAC",
+      "MotrixLab",
+      "可续训"
+    ],
+    "resource": "MotrixLab 与任务专用模型、归一化信息",
+    "accept": "检查模型一致性和固定场景中的平衡表现",
+    "assets": [
+      [
+        "球平衡策略",
+        "已有训练模型"
+      ],
+      [
+        "MotrixLab 运行入口",
+        "需匹配版本"
+      ],
+      [
+        "导出与校验记录",
+        "已有实测材料"
+      ]
+    ],
+    "note": "动作的单位、限幅和归一化需要匹配该任务，不能照搬其它策略的后处理。",
+    "trainable": true,
+    "inspect": "检查版本、模型恢复和归一化",
+    "baseline": "运行球平衡基线",
+    "issue": "分析动作后处理和失稳原因",
+    "slug": "fastsac-balance",
+    "kind": "trainable",
+    "summary": "接入 FastSAC 任务链，检查恢复、归一化、动作单位和导出结果。",
+    "knowledge": [
+      {
+        "id": "fastsac-balance-contract",
+        "title": "任务与验收",
+        "text": "检查模型一致性和固定场景中的平衡表现",
+        "evidence_level": "documented_task_contract"
+      },
+      {
+        "id": "fastsac-balance-experience",
+        "title": "已记录经验",
+        "text": "动作的单位、限幅和归一化需要匹配该任务，不能照搬其它策略的后处理。",
+        "evidence_level": "case_specific_observation_not_universal_rule"
+      },
+      {
+        "id": "fastsac-balance-practice-1",
+        "title": "算法与恢复",
+        "text": "球面平衡使用MotrixLab FastSAC，而非篮球任务的PPO/LSTM。恢复时同时核对策略与归一化状态，不混用两条任务链的checkpoint。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "fastsac-balance-practice-2",
+        "title": "动作与导出",
+        "text": "动作单位、限幅和归一化应根据该版本任务确认。使用原始策略与ONNX对同场景同种子进行动作对照，并记录重置原因。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "fastsac-balance-practice-3",
+        "title": "板端版本",
+        "text": "重新训练或导出后需要重新编译匹配的HBM；旧板端模型不能代表新策略。原材料的5轮smoke用于打通链路，不能证明稳定性能提升。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      }
+    ],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task5_20261022/topic/03-Notebook/05_球平衡_FastSAC_ONNX_BPU.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Datawhale · MicroDuck任务资料",
+        "url": "https://github.com/datawhalechina/every-embodied",
+        "relationship": "Learning/task resources informed the workflow; no upstream notebooks or code bundled."
+      },
+      {
+        "title": "Microduck Playground / upstream task resources",
+        "url": "https://github.com/Vottivott/microduck-playground",
+        "relationship": "External code/assets; not bundled or claimed as authored here."
+      }
+    ],
+    "capabilities": {
+      "cpu_inspection": true,
+      "archived_case_analysis": true,
+      "live_training": "requires_configured_adapter_and_approval",
+      "live_simulation": "requires_configured_adapter_and_approval",
+      "unified_multi_task_policy": false
+    }
+  },
+  {
+    "id": 6,
+    "category": "技能衔接",
+    "title": "爬梯上桌并站稳",
+    "goal": "让小鸭子爬梯上桌并连续站稳10秒；先分析已有失败，再给出可验证的改进方案。",
+    "tags": [
+      "双策略",
+      "PPO",
+      "交接诊断"
+    ],
+    "resource": "climber / get-up 策略对与对应仿真场景",
+    "accept": "完整回合计数，交接后连续站稳10秒",
+    "assets": [
+      [
+        "爬梯与起身策略",
+        "模型对"
+      ],
+      [
+        "轨迹与逐回合标签",
+        "960 回合案例"
+      ],
+      [
+        "原模型与候选结果",
+        "同口径比较"
+      ]
+    ],
+    "note": "已有对照中，等双脚完全上桌再交接会卡住流程。切换条件与最终成功条件要分别检查。",
+    "trainable": true,
+    "inspect": "核对策略接口与交接状态",
+    "baseline": "读取完整任务基线",
+    "issue": "区分未交接与接手后失败",
+    "slug": "ladder-handoff",
+    "kind": "trainable",
+    "summary": "让 Coach 根据交接证据决定检查规则、调整训练还是停止尝试。",
+    "knowledge": [
+      {
+        "id": "ladder-handoff-contract",
+        "title": "任务与验收",
+        "text": "完整回合计数，交接后连续站稳10秒",
+        "evidence_level": "documented_task_contract"
+      },
+      {
+        "id": "ladder-handoff-experience",
+        "title": "已记录经验",
+        "text": "已有对照中，等双脚完全上桌再交接会卡住流程。切换条件与最终成功条件要分别检查。",
+        "evidence_level": "case_specific_observation_not_universal_rule"
+      },
+      {
+        "id": "ladder-handoff-practice-1",
+        "title": "双策略接口",
+        "text": "已有climber与get-up两套策略分别负责攀爬和接手起身，使用61维观测、14维动作。该版本13个命令槽保持零值；切换需同时检查根部位置和脚—桌接触。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "ladder-handoff-practice-2",
+        "title": "成功标签版本",
+        "text": "早期展示材料使用过2秒稳定窗口；本平台96轮对照案例统一使用交接后连续站稳10秒。不同窗口结果不可合并。主指标包含未切换回合，另报已切换子集。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "ladder-handoff-practice-3",
+        "title": "规则反例",
+        "text": "既有严格双脚支撑门槛阻止了切换，部分双脚支撑需要get-up接手后才出现。此结果只否定该严格规则，不能排除所有切换规则改进。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "ladder-handoff-practice-4",
+        "title": "状态与历史",
+        "text": "关节姿态、速度、上一动作、执行器延迟历史和策略记忆是不同状态。重置/恢复不一致是可检验线索；既有清空执行器历史对照的收益受同条件重复波动影响，未给出确定病因。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "ladder-handoff-practice-5",
+        "title": "扩库证据",
+        "text": "96轮冻结模型：parent为原模型，C为原库续训，P为扩库续训。四个新评测种子各64回合，并每组额外重复一个64回合批次，共960回合。训练种子不因评测种子增加而增加。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      }
+    ],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task6_20261026/topic/03-Notebook/06_梯面攀爬_接触与部署模板.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Datawhale · MicroDuck任务资料",
+        "url": "https://github.com/datawhalechina/every-embodied",
+        "relationship": "Learning/task resources informed the workflow; no upstream notebooks or code bundled."
+      },
+      {
+        "title": "Microduck Playground / upstream task resources",
+        "url": "https://github.com/Vottivott/microduck-playground",
+        "relationship": "External code/assets; not bundled or claimed as authored here."
+      }
+    ],
+    "capabilities": {
+      "cpu_inspection": true,
+      "archived_case_analysis": true,
+      "live_training": "requires_configured_adapter_and_approval",
+      "live_simulation": "requires_configured_adapter_and_approval",
+      "unified_multi_task_policy": false
+    }
+  },
+  {
+    "id": 7,
+    "category": "部署工作流",
+    "title": "将策略接入 RDK X5",
+    "goal": "把选定策略部署到RDK X5，验证板端输出与浮点模型对齐，并保存运行结果。",
+    "tags": [
+      "ONNX → HBM",
+      "BPU",
+      "部署验证"
+    ],
+    "resource": "RDK X5、对应运行时、模型和工作站",
+    "accept": "核对实际板端推理、动作对齐与延迟",
+    "assets": [
+      [
+        "模型与输入变换",
+        "按版本绑定"
+      ],
+      [
+        "部署与切换接口",
+        "已有实现"
+      ],
+      [
+        "浮点 / BPU 对照",
+        "历史实测材料"
+      ]
+    ],
+    "note": "板端计算动作，工作站运行物理仿真；模型转换和接口修复通常应先于再次训练。",
+    "trainable": false,
+    "inspect": "检查设备、运行时与模型元数据",
+    "baseline": "对照浮点和板端推理",
+    "issue": "检查量化、输入变换与模型切换",
+    "slug": "rdk-deployment",
+    "kind": "deployment",
+    "summary": "让 Agent 推进模型检查、转换与部署验证，按实际硬件反馈处理问题。",
+    "knowledge": [
+      {
+        "id": "rdk-deployment-contract",
+        "title": "任务与验收",
+        "text": "核对实际板端推理、动作对齐与延迟",
+        "evidence_level": "documented_task_contract"
+      },
+      {
+        "id": "rdk-deployment-experience",
+        "title": "已记录经验",
+        "text": "板端计算动作，工作站运行物理仿真；模型转换和接口修复通常应先于再次训练。",
+        "evidence_level": "case_specific_observation_not_universal_rule"
+      },
+      {
+        "id": "rdk-deployment-practice-1",
+        "title": "计算分工",
+        "text": "工作站运行MuJoCo物理与可视化，RDK X5使用任务对应HBM推理并返回动作。这是板端推理参与仿真闭环，不等于实体MicroDuck已实测。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "rdk-deployment-practice-2",
+        "title": "模型一致性",
+        "text": "先核对ONNX输入/输出、观测归一化、量化校准和HBM版本，再比较真实观测上的浮点与BPU动作。一般分类样例只能验证板端运行时。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "rdk-deployment-practice-3",
+        "title": "切换与交付",
+        "text": "切换任务时同步切换模型、输入变换和必要状态。部署问题优先检查接口和转换，不自动触发策略重训。缺少板卡时仅报告已完成的本地检查。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      }
+    ],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task7_20261029/topic/03-Notebook/07_RDK网页与多策略_BPU验收.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Datawhale · MicroDuck任务资料",
+        "url": "https://github.com/datawhalechina/every-embodied",
+        "relationship": "Learning/task resources informed the workflow; no upstream notebooks or code bundled."
+      },
+      {
+        "title": "Microduck Playground / upstream task resources",
+        "url": "https://github.com/Vottivott/microduck-playground",
+        "relationship": "External code/assets; not bundled or claimed as authored here."
+      }
+    ],
+    "capabilities": {
+      "cpu_inspection": true,
+      "archived_case_analysis": true,
+      "live_training": "not_a_training_task",
+      "live_simulation": "requires_configured_adapter_and_approval",
+      "unified_multi_task_policy": false
+    }
+  },
+  {
+    "id": 8,
+    "category": "导航工作流",
+    "title": "按语言指令完成导航",
+    "goal": "让小鸭子按语言指令走到指定目标，记录预测轨迹、实际运动与停止原因。",
+    "tags": [
+      "LightNav-0",
+      "MPC",
+      "已有模型"
+    ],
+    "resource": "GPU推理环境、场景与已有行走策略",
+    "accept": "检查目标距离、轨迹与停止原因",
+    "assets": [
+      [
+        "预训练导航模型",
+        "非从零训练"
+      ],
+      [
+        "住宅 / 客厅 / 走廊",
+        "已有场景记录"
+      ],
+      [
+        "预测与停止信息",
+        "已有保存输出"
+      ]
+    ],
+    "note": "导航模型给出的停止信号与实际到达目标，需要分别验证；先评估现有模型的可用范围。",
+    "trainable": false,
+    "inspect": "检查场景、指令和模型服务",
+    "baseline": "运行预训练导航闭环",
+    "issue": "比较预测轨迹与实际到达情况",
+    "slug": "language-navigation",
+    "kind": "inference",
+    "summary": "接入已有导航与行走模型，让 Agent 管理任务配置、运行与失败检查。",
+    "knowledge": [
+      {
+        "id": "language-navigation-contract",
+        "title": "任务与验收",
+        "text": "检查目标距离、轨迹与停止原因",
+        "evidence_level": "documented_task_contract"
+      },
+      {
+        "id": "language-navigation-experience",
+        "title": "已记录经验",
+        "text": "导航模型给出的停止信号与实际到达目标，需要分别验证；先评估现有模型的可用范围。",
+        "evidence_level": "case_specific_observation_not_universal_rule"
+      },
+      {
+        "id": "language-navigation-practice-1",
+        "title": "分层闭环",
+        "text": "LightNav-0读取第一视角图像及语言指令，预测局部轨迹；MPC转为速度命令，已有行走策略控制关节，MuJoCo推进物理。高层模型不是每个控制周期直接输出电机力矩。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "language-navigation-practice-2",
+        "title": "时间语义",
+        "text": "既有演示在导航推理时暂停仿真，视频按仿真时间播放；真实推理延迟另表记录。不能据此宣称全链路实时控制。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "language-navigation-practice-3",
+        "title": "成功与停止",
+        "text": "模型stop信号、达到时限和跌倒应分别记录。目标位置只用于事后距离测量，不作为模型输入或手工规划路径。停止不自动等于到达。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      },
+      {
+        "id": "language-navigation-practice-4",
+        "title": "模型来源",
+        "text": "使用LightOrigins的LightNav-0预训练模型和配套模拟器，任务自身不从零训练VLA。没有可用推理服务时应报错，不能换成手工路径并当作模型输出。",
+        "evidence_level": "version_specific_project_note",
+        "source": "curated_from_task_notebook_and_recorded_reports"
+      }
+    ],
+    "workspace_assets": [
+      {
+        "id": "notebook",
+        "relative_path": "task8_20261031/topic/03-Notebook/08_LightNav0_视觉语言导航_GPU_多场景.ipynb",
+        "required": false,
+        "kind": "notebook"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Datawhale · MicroDuck任务资料",
+        "url": "https://github.com/datawhalechina/every-embodied",
+        "relationship": "Learning/task resources informed the workflow; no upstream notebooks or code bundled."
+      },
+      {
+        "title": "LightNav-0 官方实现",
+        "url": "https://github.com/lightorigins/LightNav-0",
+        "relationship": "External navigation implementation; not authored by this project."
+      },
+      {
+        "title": "LightNav-0 模型",
+        "url": "https://huggingface.co/LightOriginsHQ/LightNav-0",
+        "relationship": "External weights; separate license."
+      }
+    ],
+    "capabilities": {
+      "cpu_inspection": true,
+      "archived_case_analysis": true,
+      "live_training": "not_a_training_task",
+      "live_simulation": "requires_configured_adapter_and_approval",
+      "unified_multi_task_policy": false
+    }
+  }
+]
