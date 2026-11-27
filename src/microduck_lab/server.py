@@ -189,6 +189,20 @@ def make_server(config, port=8768):
                     200, p.read_bytes(), "application/octet-stream", attachment=True
                 )
 
+            profile_match = re.fullmatch(r"/api/tasks/([1-8])/profile", path)
+            if profile_match:
+                task_id = int(profile_match.group(1))
+                if task_id == 1:
+                    profile = {
+                        "python": "/srv/microduck/basketball/.venv/bin/python",
+                        "source_repo": "/srv/microduck/basketball/vendor/basketball-release",
+                        "checkpoint": "/srv/microduck/basketball/artifacts/basketball/checkpoint.pt",
+                    }
+                else:
+                    from .runtimes.task_recipes import profile_example
+
+                    profile = profile_example(task_id)
+                return self.send(200, profile)
             if path == "/api/cases/basketball-acceptance":
                 return self.send(200, catalog.basketball_record())
             if path == "/api/status":

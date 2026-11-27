@@ -1,0 +1,9 @@
+{
+  "task_id": 2,
+  "python": "/srv/microduck/.venv/bin/python",
+  "operations": [
+    "evaluate"
+  ],
+  "playground_root": "/srv/microduck/topic/02-可运行代码/microduck-playground-stilts",
+  "onnx": "/srv/microduck/models/perturbation/policy.onnx"
+}

@@ -365,7 +365,7 @@ class Executor:
                 raise ValueError("Unsafe artifact name/hash")
             if (
                 type(item["bytes"]) is not int
-                or not 0 <= item["bytes"] <= 32 * 1024 * 1024
+                or not 0 <= item["bytes"] <= 512 * 1024 * 1024
             ):
                 raise ValueError("Artifact too large")
             local = (destination / name).resolve()

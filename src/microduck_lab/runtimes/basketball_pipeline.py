@@ -76,8 +76,13 @@ def choose_gpu(selection, lock_root):
     )
 
 
-def run(binding_path, binding_sha, iterations, rate, root):
+def run(binding_path, binding_sha, iterations, rate, root, action_rate_weight=None):
     root = Path(root)
+    if action_rate_weight is not None and (
+        not isinstance(action_rate_weight, (float, int))
+        or not -2 <= action_rate_weight <= 0
+    ):
+        raise ValueError("Action-rate reward weight must be between -2 and 0")
     started = time.time()
     assert sha(binding_path) == binding_sha, "Remote binding changed after review"
     b = json.loads(Path(binding_path).read_text())
@@ -138,6 +143,8 @@ def run(binding_path, binding_sha, iterations, rate, root):
                 "--suite",
                 "development",
             ]
+            if phase == "training" and action_rate_weight is not None:
+                argv += ["--action-rate-weight", str(action_rate_weight)]
             progress.append({"phase": phase, "started": time.time()})
             save(
                 root / "progress.json",
@@ -202,6 +209,7 @@ def run(binding_path, binding_sha, iterations, rate, root):
             "actual_ppo_updates": train["actual_ppo_updates"],
             "new_transitions": train["new_transitions"],
             "learning_rates_applied": train["learning_rates_applied"],
+            "action_rate_weight_applied": train["action_rate_weight_applied"],
             "restore_checks": train["restore_checks"],
             "actor_trainable_max_change": train["actor_trainable_max_change"],
             "source_checkpoint_sha256": b["checkpoint_sha256"],
@@ -283,10 +291,18 @@ if __name__ == "__main__":
     p.add_argument("--binding-sha", required=True)
     p.add_argument("--iterations", type=int, required=True)
     p.add_argument("--learning-rate", type=float, required=True)
+    p.add_argument("--action-rate-weight", type=float)
     a = p.parse_args()
     root = Path(os.environ["MICRODUCK_JOB_DIR"])
     try:
-        run(a.binding, a.binding_sha, a.iterations, a.learning_rate, root)
+        run(
+            a.binding,
+            a.binding_sha,
+            a.iterations,
+            a.learning_rate,
+            root,
+            a.action_rate_weight,
+        )
     except Exception as exc:
         save(
             root / "pipeline_error.json", {"error": str(exc), "automatic_retry": False}

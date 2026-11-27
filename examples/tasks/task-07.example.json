@@ -1,0 +1,12 @@
+{
+  "task_id": 7,
+  "python": "/srv/microduck/.venv/bin/python",
+  "operations": [
+    "deploy"
+  ],
+  "playground_root": "/srv/microduck/topic/02-可运行代码/microduck-playground-stilts",
+  "hbm": "/srv/microduck/models/rdk/walking.bin",
+  "board_host": "192.0.2.20",
+  "board_port": 8765,
+  "board_control_port": 8766
+}

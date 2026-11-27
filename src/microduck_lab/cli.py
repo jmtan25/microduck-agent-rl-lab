@@ -12,7 +12,7 @@ def main():
     )
     p.add_argument(
         "command",
-        choices=["serve", "doctor", "connect", "recompute"],
+        choices=["serve", "doctor", "connect", "recompute", "profiles"],
         nargs="?",
         default="serve",
     )
@@ -25,6 +25,14 @@ def main():
     p.add_argument("--open", action="store_true")
     p.add_argument("--check-subscription", action="store_true")
     p.add_argument("--host")
+    p.add_argument(
+        "--task", choices=[str(i) for i in range(1, 9)] + ["all"], default="1"
+    )
+    p.add_argument(
+        "--profiles-dir",
+        default="lab-config",
+        help="Private per-task connection profiles",
+    )
     p.add_argument("--root", help="Remote task root using the documented layout")
     p.add_argument(
         "--profile", help="Private JSON with remote python/source_repo/checkpoint"
@@ -46,6 +54,15 @@ def main():
     p.add_argument("--uv-cache", help="Optional remote uv package cache to reuse")
     args = p.parse_args()
     try:
+        if args.command == "profiles":
+            from .task_connection import write_profiles
+
+            print(
+                json.dumps(
+                    write_profiles(args.profiles_dir), ensure_ascii=False, indent=2
+                )
+            )
+            return
         if args.command == "recompute":
             from pathlib import Path
             from .catalog import analyze
@@ -78,24 +95,53 @@ def main():
                 raise ValueError("connect requires --host (SSH alias)")
             from pathlib import Path
             from .connection import connect
+            from .task_connection import connect_task
 
-            profile = (
-                json.loads(Path(args.profile).read_text()) if args.profile else None
+            selected = list(range(1, 9)) if args.task == "all" else [int(args.task)]
+            if args.bootstrap and selected != [1]:
+                raise ValueError(
+                    "Automatic environment bootstrap is basketball-specific; prepare task environments and use their profiles"
+                )
+            results = []
+            for task_id in selected:
+                profile_path = args.profile or (
+                    str(Path(args.profiles_dir) / f"task-{task_id:02}.local.json")
+                    if args.task == "all"
+                    else None
+                )
+                profile = (
+                    json.loads(Path(profile_path).read_text()) if profile_path else None
+                )
+                if task_id == 1:
+                    result = connect(
+                        conf,
+                        args.host,
+                        args.root,
+                        profile,
+                        args.remote_root,
+                        args.gpu,
+                        args.bootstrap,
+                        args.port,
+                        args.asset_cache,
+                        args.uv_binary,
+                        args.uv_cache,
+                    )
+                else:
+                    if not profile or profile.get("task_id") != task_id:
+                        raise ValueError(
+                            "Use the matching task profile; generate with microduck-lab profiles"
+                        )
+                    result = connect_task(
+                        conf, args.host, profile, args.remote_root, args.gpu, args.port
+                    )
+                results.append(result)
+            print(
+                json.dumps(
+                    results if args.task == "all" else results[0],
+                    ensure_ascii=False,
+                    indent=2,
+                )
             )
-            result = connect(
-                conf,
-                args.host,
-                args.root,
-                profile,
-                args.remote_root,
-                args.gpu,
-                args.bootstrap,
-                args.port,
-                args.asset_cache,
-                args.uv_binary,
-                args.uv_cache,
-            )
-            print(json.dumps(result, ensure_ascii=False, indent=2))
             return
         if args.command == "doctor":
             result = {

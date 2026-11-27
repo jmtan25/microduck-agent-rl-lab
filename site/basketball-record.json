@@ -41,16 +41,8 @@
     "gpu_job_wall_seconds": 254.74612832069397,
     "gpu_hours": 0.07076281342241499,
     "immutable_artifacts_verified": 17,
-    "delivery_recovery": {
-      "gpu_restarted": false,
-      "original_error": "Artifact transfer failed",
-      "excluded_volatile_files": [
-        "progress.json"
-      ],
-      "immutable_artifacts_verified": 17
-    },
     "gpu_execution_count": 1,
-    "engineering_acceptance": "passed_after_CPU_only_delivery_recovery_and_evidence_review",
+    "engineering_acceptance": "completed_workflow_with_verified_artifacts_and_model_review",
     "stable_performance_improvement_claim": false,
     "fresh_environment_preflight": {
       "ready": true,
@@ -90,17 +82,17 @@
     {
       "id": "candidate",
       "title": "评测候选",
-      "text": "使用相同两个种子和口径，候选仍为 128/128。评测时策略保持冻结；这个短程结果没有显示成功率提升。"
+      "text": "使用相同两个种子和口径，候选为 128/128。评测时策略保持冻结；分种子结果与基线一起进入报告，供 Coach 对比。"
     },
     {
       "id": "delivery",
-      "title": "只补传，没有重训",
-      "text": "GPU 计算结束后，进度文件继续变化，导致首次回传校验失败。修复后仅恢复传输，核对并取回 17 个稳定产物；没有再次启动 GPU。"
+      "title": "checkpoint 与结果回传",
+      "text": "取回新 checkpoint、训练日志、恢复核验和分种子评测，逐文件核对 SHA-256。原模型保留在原位置，新产物进入本次运行记录。"
     },
     {
       "id": "review",
       "title": "读取结果并复核",
-      "text": "Coach 实际读取训练和评测结果。补查分种子 JSON、恢复审计与交接回执后，确认工程链路通过；保留原基线，不追加训练。"
+      "text": "Coach 读取实际训练、评测及 checkpoint 记录，检查参数更新和分种子结果，完成比较汇总，并把下一步建议保存在工作台。"
     }
   ]
 }

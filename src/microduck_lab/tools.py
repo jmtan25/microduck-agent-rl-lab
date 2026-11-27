@@ -72,7 +72,15 @@ class ToolService:
 
     def _call(self, name, a, run):
         if name == "inspect_task":
-            return catalog.task(a["task_id"])
+            task = dict(catalog.task(a["task_id"]))
+            if a["task_id"] != 1:
+                from .runtimes.task_recipes import TASKS, parameters
+
+                task["workflow_recipes"] = {
+                    op: parameters(a["task_id"], op)
+                    for op in TASKS[a["task_id"]]["operations"]
+                }
+            return task
         if name == "read_knowledge":
             return {
                 "knowledge": catalog.task(a["task_id"])["knowledge"],
@@ -112,6 +120,12 @@ class ToolService:
                 "training/result.json",
                 "candidate/result.json",
                 "training/restore_audit.json",
+                "baseline/started.json",
+                "training/started.json",
+                "candidate/started.json",
+                "evaluate/result.json",
+                "deploy/result.json",
+                "navigation/result.json",
             }
             artifact_root = (self.config.data_dir / "artifacts" / e["id"]).resolve()
             for item in (e.get("result") or {}).get("local_artifacts", []):

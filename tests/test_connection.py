@@ -180,7 +180,10 @@ class EvidenceDeliveryTests(unittest.TestCase):
         self.s.transition_experiment(exp["id"], "draft", "failed", result=previous)
         from unittest.mock import Mock
 
-        self.e.on_complete = Mock()
+        import threading
+
+        delivered = threading.Event()
+        self.e.on_complete = Mock(side_effect=lambda _: delivered.set())
         with patch("microduck_lab.executor.subprocess.Popen") as launch:
             self.e.recover_artifacts(exp["id"])
             deadline = time.monotonic() + 5
@@ -189,6 +192,8 @@ class EvidenceDeliveryTests(unittest.TestCase):
                 and self.s.experiment(exp["id"])["status"] == "recovering"
             ):
                 time.sleep(0.02)
+            # A terminal database status precedes the asynchronous completion callback.
+            self.assertTrue(delivered.wait(5), "Recovery callback did not finish")
             launch.assert_not_called()
         final = self.s.experiment(exp["id"])
         self.assertEqual(final["status"], "completed", final)

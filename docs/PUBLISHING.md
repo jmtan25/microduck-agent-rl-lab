@@ -28,7 +28,7 @@ Fork到别的账号或更换仓库名时，更新`site/index.html`与`site/app.j
 
 视频已随仓库提供，克隆后可以直接播放。替换素材时请自行提供有权发布的录像，使用 H.264 MP4 与 faststart 编码，保持真实播放速度；同步更新 `site/media-manifest.json` 的文件哈希、上游策略版本与选择口径。原始研究工作区和媒体整理脚本不随本包分发。
 
-篮球流程回放读取 `site/basketball-record.json`，是已发生实验的静态记录，没有模拟批准按钮，不会启动作业。工作台截图来自本地 CPU 复算界面。
+展示页保留首屏篮球视频与六段任务回放，工作台截图展示已完成的 GPU 验收。篮球历史流程可以在本地工作台查看；打开记录不会启动作业。
 
 ## 展示口径
 
@@ -39,3 +39,7 @@ Fork到别的账号或更换仓库名时，更新`site/index.html`与`site/app.j
 - 没有虚构论文入口、机构署名或模型训练能力。
 
 GitHub官方说明：[Pages的静态托管范围](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)、[Actions部署Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
+
+## 发布确认
+
+公开页保持用户已认可的原版布局与首屏视频。所有后续改动先在本地预览，得到用户对该版本的明确同意后，才允许推送 GitHub 或部署公开页。技术验证通过不代表获得发布授权。

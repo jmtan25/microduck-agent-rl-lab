@@ -1,0 +1,12 @@
+{
+  "task_id": 5,
+  "python": "/srv/microduck/MotrixLab/.venv/bin/python",
+  "operations": [
+    "evaluate",
+    "train"
+  ],
+  "playground_root": "/srv/microduck/topic/02-可运行代码/microduck-playground-stilts",
+  "onnx": "/srv/microduck/models/fastsac/policy.onnx",
+  "motrix_root": "/srv/microduck/MotrixLab",
+  "checkpoint": "/srv/microduck/models/fastsac/checkpoint.pt"
+}

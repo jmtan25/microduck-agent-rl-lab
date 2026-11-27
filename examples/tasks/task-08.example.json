@@ -1,0 +1,15 @@
+{
+  "task_id": 8,
+  "python": "/srv/microduck/env-sim/bin/python",
+  "operations": [
+    "navigate"
+  ],
+  "gpu_memory_utilization": 0.7,
+  "lightnav_root": "/srv/microduck/LightNav-0",
+  "lesson_root": "/srv/microduck/topic/02-可运行代码/lightnav-learning",
+  "model_env": "/srv/microduck/env-lightnav",
+  "model_path": "/srv/microduck/models/LightNav-0",
+  "robot_model": "/srv/microduck/playground/src/mjlab_microduck/robot/microduck/robot_allcollisions.xml",
+  "walking_policy": "/srv/microduck/models/walking/alpha_walking.onnx",
+  "model_port": 8050
+}

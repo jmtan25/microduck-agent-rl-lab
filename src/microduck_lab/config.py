@@ -65,10 +65,13 @@ class Config:
         if len(token) < 32:
             raise ValueError("Invalid local access token")
         conf = cls(path, root, token=token, **d)
-        if conf.model != "gpt-6.2-astra":
-            raise ValueError(
-                "This release validates gpt-6.2-astra only; no automatic model fallback"
-            )
+        if (
+            not isinstance(conf.model, str)
+            or not conf.model.strip()
+            or len(conf.model) > 200
+            or any(c in conf.model for c in "\n\r\x00")
+        ):
+            raise ValueError("Configure a non-empty Codex model identifier")
         if conf.effort not in ("low", "medium", "high", "xhigh"):
             raise ValueError("Invalid reasoning effort")
         if not 30 <= conf.agent_timeout_seconds <= 7200:

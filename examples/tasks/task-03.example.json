@@ -1,0 +1,12 @@
+{
+  "task_id": 3,
+  "python": "/srv/microduck/.venv/bin/python",
+  "operations": [
+    "evaluate",
+    "train"
+  ],
+  "playground_root": "/srv/microduck/topic/02-可运行代码/microduck-playground-stilts",
+  "onnx": "/srv/microduck/models/stilts/policy.onnx",
+  "source_repo": "/srv/microduck/playground",
+  "checkpoint": "/srv/microduck/models/stilts/checkpoint.pt"
+}

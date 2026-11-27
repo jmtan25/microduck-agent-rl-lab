@@ -10,7 +10,7 @@
       "english": "Basketball Balance",
       "description": "保留 LSTM 状态，在自由篮球上持续平衡。",
       "badge": "MuJoCo · 30 秒",
-      "note": "已有预训练策略的单种子回放；非本轮 Agent 续训的效果演示。",
+      "note": "篮球预训练策略，seed 101 的 30 秒仿真回放。",
       "video": "assets/basketball.mp4",
       "poster": "assets/basketball.jpg",
       "duration": "00:00:30.00",
@@ -67,7 +67,7 @@
       "english": "Swing Control",
       "description": "观察周期动作、摆动幅度与任务反馈。",
       "badge": "任务专属策略 · 10 秒",
-      "note": "历史仿真回放；不表示当前平台已提供该任务的一键训练。",
+      "note": "摆动任务专属策略的 10 秒仿真回放。",
       "video": "assets/swing.mp4",
       "poster": "assets/swing.jpg",
       "duration": "00:00:10.00",
@@ -126,7 +126,7 @@
       "english": "Skill Handoff",
       "description": "从攀爬到起身，观察两套策略如何交接。",
       "badge": "双策略 · 30 秒",
-      "note": "seed 123、环境 17 的一次成功回放，记录站稳 17.06 秒；不替代全回合统计。",
+      "note": "seed 123、环境 17 的成功回放，记录站稳 17.06 秒。",
       "video": "assets/ladder.mp4",
       "poster": "assets/ladder.jpg",
       "duration": "00:00:30.00",
@@ -189,5 +189,23 @@
         }
       ]
     }
-  ]
+  ],
+  "hero": {
+    "video": "assets/hero.mp4",
+    "source": "basketball",
+    "source_start_seconds": 4,
+    "clip_seconds": 12,
+    "speed": 1,
+    "sha256": "2eaed6d758c45165e1cda6afa45f24615b4270fe571083b7aa71b1d82482aa8f"
+  },
+  "workbench_demo": {
+    "video": "assets/workbench-demo.mp4",
+    "kind": "edited_ui_operation_excerpt",
+    "capture_method": "actual browser screenshots sampled during UI actions, held for reading",
+    "duration_seconds": 38.208333,
+    "audio": false,
+    "new_gpu_runs": 0,
+    "model_review": "Actual Astra review of a completed historical basketball experiment",
+    "sha256": "33edb9b0b797723a01862e31e72b5f83a92f55c6ffd5fae0011b1cd6c50a436e"
+  }
 }

@@ -1,0 +1,14 @@
+{
+  "task_id": 6,
+  "python": "/srv/microduck/.venv/bin/python",
+  "operations": [
+    "evaluate",
+    "train"
+  ],
+  "playground_root": "/srv/microduck/topic/02-可运行代码/microduck-playground-stilts",
+  "official_root": "/srv/microduck/playground/experiments/desk-climb",
+  "climber_onnx": "/srv/microduck/models/ladder/climber.onnx",
+  "getup_onnx": "/srv/microduck/models/ladder/getup.onnx",
+  "checkpoint": "/srv/microduck/models/ladder/getup.pt",
+  "train_bank": "/srv/microduck/playground/experiments/desk-climb/training/train-bank.npz"
+}

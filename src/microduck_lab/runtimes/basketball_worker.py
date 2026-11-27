@@ -11,7 +11,7 @@ import traceback
 
 TASK = {}
 TASK_SHA = ""
-RATES = [1e-5, 2e-5, 3e-5]
+RATES = [1e-6, 5e-6, 1e-5, 2e-5, 3e-5]
 
 
 def sha(path):
@@ -219,6 +219,7 @@ def run(args, output):
                 * len(losses),
                 source_iteration_label=parent["iter"],
                 final_iteration_label=after["iter"],
+                action_rate_weight_applied=TASK["action_rate_weight"],
                 learning_rate_requested=args.learning_rate,
                 learning_rates_applied=applied,
                 restore_checks=checks,
@@ -321,10 +322,17 @@ def main():
     p.add_argument("--output", required=True)
     p.add_argument("--learning-rate", type=float, default=2e-5)
     p.add_argument("--iterations", type=int, default=5)
+    p.add_argument("--action-rate-weight", type=float)
     p.add_argument("--suite", choices=["development", "heldout"], default="development")
     args = p.parse_args()
     binding = json.loads(Path(args.binding).read_text())
-    TASK = binding["task"]
+    TASK = dict(binding["task"])
+    if args.action_rate_weight is not None:
+        if args.mode != "train" or not -2 <= args.action_rate_weight <= 0:
+            raise ValueError(
+                "Reward override applies only to training and must be in [-2, 0]"
+            )
+        TASK["action_rate_weight"] = args.action_rate_weight
     TASK_SHA = hashlib.sha256(json.dumps(TASK, sort_keys=True).encode()).hexdigest()
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)

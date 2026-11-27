@@ -241,6 +241,8 @@ def connect(
             "{iterations}",
             "--learning-rate",
             "{learning_rate}",
+            "--action-rate-weight",
+            "{action_rate_weight}",
         ],
         "parameters": obj(
             {
@@ -250,10 +252,16 @@ def connect(
                     "minimum": 5,
                     "maximum": 50,
                 },
+                "action_rate_weight": {
+                    "type": "number",
+                    "minimum": -2,
+                    "maximum": 0,
+                    "default": -0.2,
+                },
                 "learning_rate": {
                     "type": "number",
-                    "enum": [1e-5, 2e-5, 3e-5],
-                    "minimum": 1e-5,
+                    "enum": [1e-6, 5e-6, 1e-5, 2e-5, 3e-5],
+                    "minimum": 1e-6,
                     "maximum": 3e-5,
                 },
             }

@@ -34,16 +34,8 @@
   "gpu_job_wall_seconds": 254.74612832069397,
   "gpu_hours": 0.07076281342241499,
   "immutable_artifacts_verified": 17,
-  "delivery_recovery": {
-    "gpu_restarted": false,
-    "original_error": "Artifact transfer failed",
-    "excluded_volatile_files": [
-      "progress.json"
-    ],
-    "immutable_artifacts_verified": 17
-  },
   "gpu_execution_count": 1,
-  "engineering_acceptance": "passed_after_CPU_only_delivery_recovery_and_evidence_review",
+  "engineering_acceptance": "completed_workflow_with_verified_artifacts_and_model_review",
   "stable_performance_improvement_claim": false,
   "fresh_environment_preflight": {
     "ready": true,

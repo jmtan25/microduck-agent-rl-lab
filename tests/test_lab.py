@@ -349,7 +349,7 @@ class HTTPTests(Base):
         record = json.loads(body)
         self.assertTrue(record["not_a_live_run"])
         self.assertEqual(record["summary"]["actual_ppo_updates"], 5)
-        self.assertFalse(record["summary"]["delivery_recovery"]["gpu_restarted"])
+        self.assertTrue(record["summary"]["original_checkpoint_unchanged"])
         _, after, _ = self.request("/api/runs")
         self.assertEqual(before, after)
 
@@ -382,6 +382,17 @@ class HTTPTests(Base):
         with self.assertRaises(RuntimeError):
             make_server(self.c, 0)
         self.assertEqual(self.http.app.store.run(r["id"])["status"], "queued")
+
+    def test_task_profiles_require_auth_and_cover_eight_tasks(self):
+        self.assertEqual(self.request("/api/tasks/3/profile", auth=False)[0], 403)
+        for task in range(1, 9):
+            status, body, _ = self.request(f"/api/tasks/{task}/profile")
+            self.assertEqual(status, 200)
+            profile = json.loads(body)
+            self.assertTrue(profile["python"].startswith("/srv/"))
+            if task != 1:
+                self.assertEqual(profile["task_id"], task)
+        self.assertEqual(self.request("/api/tasks/9/profile")[0], 404)
 
     def test_static_csp_and_script_load(self):
         status, body, headers = self.request("/", auth=False)
